@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Pesan</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Sistem Asuhan Gizi</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">👨‍⚕️</div>
+      <div><div class="srb-name">Ns. Sari Rahayu</div><div class="srb-role">Ahli Gizi · RSUP</div></div>
+    </div>
+    <div class="sidebar-section">Utama</div>
+    <a href="dashboard-ag.html" class="nav-item"><span class="nav-icon">🏠</span> Dasbor </a>
+    <a href="pasien.html" class="nav-item"><span class="nav-icon">👥</span> Data Pasien <span class="nav-badge">12</span></a>
+    <div class="sidebar-section">Asuhan Gizi</div>
+    <a href="assessment.html" class="nav-item"><span class="nav-icon">📋</span> Assessment Gizi </a>
+    <a href="diagnosis.html" class="nav-item"><span class="nav-icon">🔍</span> Diagnosis Gizi </a>
+    <a href="intervensi.html" class="nav-item"><span class="nav-icon">🥗</span> Intervensi Gizi </a>
+    <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Monitoring </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="chat-ag.html" class="nav-item active"><span class="nav-icon">💬</span> Pesan <span class="nav-badge">3</span></a>
+    <a href="rujukan.html" class="nav-item"><span class="nav-icon">🔄</span> Rujukan Pasien </a>
+    
+    <div class="sidebar-section">Platform</div>
+    <a href="analisis.html" class="nav-item"><span class="nav-icon">📊</span> Analisis Pengguna</a>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('📣 3 notifikasi baru')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Pesan 💬</h1><p>Komunikasi langsung dengan pasien</p></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><div class="card-title">Daftar Pasien</div></div>
+          <div class="card-body" style="padding:0">
+            <div style="padding:13px 18px;cursor:pointer;border-bottom:1px solid var(--sage-pale);background:var(--sage-pale);display:flex;align-items:center;gap:11px" onclick="showToast('💬 Budi Santoso dibuka')">
+              <div class="ref-avatar" style="width:38px;height:38px;font-size:15px">B</div>
+              <div><div style="font-size:13px;font-weight:600">Budi Santoso</div><div style="font-size:12px;color:var(--text-light)">Kalau jeruk boleh Bu?</div></div>
+              <span class="badge badge-red" style="margin-left:auto">2</span>
+            </div>
+            <div style="padding:13px 18px;cursor:pointer;border-bottom:1px solid var(--sage-pale);display:flex;align-items:center;gap:11px" onclick="showToast('💬 Siti Aminah dibuka')">
+              <div class="ref-avatar" style="width:38px;height:38px;font-size:15px;background:var(--amber)">S</div>
+              <div><div style="font-size:13px;font-weight:600">Siti Aminah</div><div style="font-size:12px;color:var(--text-light)">Boleh tanya soal menu?</div></div>
+              <span class="badge badge-red" style="margin-left:auto">1</span>
+            </div>
+          </div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">💬 Budi Santoso</div></div>
+          <div class="card-body">
+            <div class="chat-container" id="chat-ag">
+              <div class="chat-bubble chat-other"><div class="chat-sender">Budi Santoso</div>Bu, saya boleh makan pisang tidak?<div class="chat-time">09:15</div></div>
+              <div class="chat-bubble chat-me">Pak Budi, pisang sebaiknya dihindari karena kaliumnya tinggi. Pilih apel atau pir ya.<div class="chat-time">09:18</div></div>
+              <div class="chat-bubble chat-other"><div class="chat-sender">Budi Santoso</div>Kalau jeruk boleh tidak Bu?<div class="chat-time">09:20</div></div>
+            </div>
+            <div class="chat-input-row">
+              <input class="form-input" id="chat-inp-ag" placeholder="Ketik balasan…" onkeypress="if(event.key==='Enter')sendAG()">
+              <button class="btn btn-primary" onclick="sendAG()">Kirim</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modal-tambah-pasien">
+  <div class="modal"><h2>Tambah Pasien Baru</h2><p>Isi data untuk memulai asuhan gizi</p>
+    <div class="form-row"><div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" placeholder="Nama pasien"></div><div class="form-group"><label class="form-label">Tgl Lahir</label><input class="form-input" type="date"></div></div>
+    <div class="form-group"><label class="form-label">Diagnosa</label><select class="form-select"><option>CKD / Ginjal Kronik</option><option>Hipertensi</option><option>Hiperurisemia</option><option>DM Tipe 2</option></select></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-tambah-pasien')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-tambah-pasien');showToast('✅ Pasien berhasil ditambahkan')">Tambahkan →</button></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

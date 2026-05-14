@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Beranda Pasien</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Pantau Gizi Anda</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">🧑</div>
+      <div><div class="srb-name">Budi Santoso</div><div class="srb-role">Pasien · Ginjal Kronik</div></div>
+    </div>
+    <a href="dashboard-pasien.html" class="nav-item active"><span class="nav-icon">🏠</span> Beranda </a>
+    <a href="diet.html" class="nav-item"><span class="nav-icon">🥗</span> Anjuran Diet </a>
+    <a href="catat-makan.html" class="nav-item"><span class="nav-icon">📝</span> Catat Makan </a>
+    <a href="laporan-pasien.html" class="nav-item"><span class="nav-icon">📊</span> Laporan Saya </a>
+    <a href="chat-pasien.html" class="nav-item"><span class="nav-icon">💬</span> Tanya Ahli Gizi <span class="nav-badge">1</span></a>
+    <a href="profil-pasien.html" class="nav-item"><span class="nav-icon">👤</span> Profil Saya </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <a href="klien-sehat.html" class="nav-item"><span class="nav-icon">🌿</span> Kalkulator Gizi</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('🔔 Waktunya makan siang!')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1 id="sapaan-pasien">Halo 👋</h1><p>Sabtu, 9 Mei 2026 · Diet Ginjal Kronik Std IV</p></div>
+      <div class="stats-row">
+        <div class="stat-card" style="--accent:#4A7C59"><div class="stat-icon">⚖️</div><div class="stat-val">52 kg</div><div class="stat-label">Berat Badan</div><div class="stat-delta" style="color:var(--coral)">↓ 1.5 kg dari kunjungan lalu</div></div>
+        <div class="stat-card" style="--accent:#E8A838"><div class="stat-icon">🔥</div><div class="stat-val">1,240</div><div class="stat-label">Kalori Hari Ini</div><div class="stat-delta">Target: 1,624 kkal (76%)</div></div>
+        <div class="stat-card" style="--accent:#4A90C4"><div class="stat-icon">💧</div><div class="stat-val">600 mL</div><div class="stat-label">Asupan Cairan</div><div class="stat-delta">Target: 700 mL</div></div>
+        <div class="stat-card" style="--accent:#6B9E7A"><div class="stat-icon">🏆</div><div class="stat-val">7</div><div class="stat-label">Hari Patuh Diet</div><div class="stat-delta">Bulan ini · Semangat!</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">🍽️ Asupan Hari Ini</div><a href="catat-makan.html" class="btn btn-sm btn-primary">+ Catat</a></div>
+          <div class="card-body">
+            <div class="food-entry"><div class="food-dot" style="background:var(--amber)"></div><div><div class="food-name">Nasi putih 1 centong</div><div class="food-cal" style="font-size:12px;color:var(--text-light)">Makan Pagi</div></div><div class="food-time">07:00</div></div>
+            <div class="food-entry"><div class="food-dot"></div><div><div class="food-name">Telur rebus 1 butir</div><div class="food-cal" style="font-size:12px;color:var(--text-light)">Makan Pagi</div></div><div class="food-time">07:00</div></div>
+            <div class="food-entry"><div class="food-dot"></div><div><div class="food-name">Nasi putih + ayam goreng</div><div class="food-cal" style="font-size:12px;color:var(--text-light)">Makan Siang</div></div><div class="food-time">12:00</div></div>
+            <div class="food-entry"><div class="food-dot" style="background:var(--coral)"></div><div><div class="food-name">🚫 Pisang 1 buah</div><div class="food-cal" style="font-size:12px;color:var(--coral)">Kalium tinggi! Hindari</div></div><div class="food-time">14:00</div></div>
+            <div class="divider"></div>
+            <div style="margin-bottom:10px"><div class="progress-label"><span>Kalori</span><span style="font-weight:600">1,240 / 1,624 kkal</span></div><div class="progress-wrap"><div class="progress-bar" style="width:76%;background:var(--amber)"></div></div></div>
+            <div><div class="progress-label"><span>Kalium ⚠️</span><span style="color:var(--coral);font-weight:600">2,800 / 2,000 mg</span></div><div class="progress-wrap"><div class="progress-bar" style="width:100%;background:var(--coral)"></div></div></div>
+            <div class="alert alert-danger" style="margin-top:12px">⚠️ <span>Asupan kalium melebihi batas. Hindari pisang, bayam, dan kentang hari ini.</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header"><div class="card-title">📋 Catatan Ahli Gizi</div></div>
+            <div class="card-body">
+              <div class="alert alert-info">💬 <span><b>Ns. Sari Rahayu:</b> "Pak Budi, hasil lab kalium masih tinggi. Tolong betul-betul hindari pisang, alpukat, dan bayam. Minum air sesuai anjuran 700 mL/hari."</span></div>
+              <small style="color:var(--text-light)">9 Mei 2026, 10:00</small>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">🎯 Progress Minggu Ini</div></div>
+            <div class="card-body">
+              <div style="display:flex;gap:7px;margin-bottom:12px">
+                <div style="text-align:center;flex:1"><div style="width:34px;height:34px;border-radius:50%;background:var(--sage);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px">✓</div><div style="font-size:10px;color:var(--text-light)">Sen</div></div>
+                <div style="text-align:center;flex:1"><div style="width:34px;height:34px;border-radius:50%;background:var(--sage);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px">✓</div><div style="font-size:10px;color:var(--text-light)">Sel</div></div>
+                <div style="text-align:center;flex:1"><div style="width:34px;height:34px;border-radius:50%;background:var(--sage);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px">✓</div><div style="font-size:10px;color:var(--text-light)">Rab</div></div>
+                <div style="text-align:center;flex:1"><div style="width:34px;height:34px;border-radius:50%;background:var(--amber);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px">~</div><div style="font-size:10px;color:var(--text-light)">Kam</div></div>
+                <div style="text-align:center;flex:1"><div style="width:34px;height:34px;border-radius:50%;background:var(--coral);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px">✗</div><div style="font-size:10px;color:var(--text-light)">Jum</div></div>
+                <div style="text-align:center;flex:1"><div style="width:34px;height:34px;border-radius:50%;background:var(--amber);color:white;display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px">~</div><div style="font-size:10px;color:var(--text-light)">Sab</div></div>
+                <div style="text-align:center;flex:1"><div style="width:34px;height:34px;border-radius:50%;background:#E0EAE3;color:var(--text-light);display:flex;align-items:center;justify-content:center;font-size:13px;margin:0 auto 4px">–</div><div style="font-size:10px;color:var(--text-light)">Min</div></div>
+              </div>
+              <div class="alert alert-success">⭐ <span>3 hari patuh berturut-turut. Pertahankan!</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../js/main.js"></script>
+<script>const n=localStorage.getItem("nc_nama")||"Pasien";document.getElementById("sapaan-p").textContent="Halo, "+n+"! 👋";</script>
+<script>
+const _nama=localStorage.getItem("nama")||"Pengguna";
+document.getElementById("sapaan-pasien").textContent="Halo👋";
+</script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Dasbor Ahli Gizi</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Sistem Asuhan Gizi</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">👨‍⚕️</div>
+      <div><div class="srb-name">Ns. Sari Rahayu</div><div class="srb-role">Ahli Gizi · RSUP</div></div>
+    </div>
+    <div class="sidebar-section">Utama</div>
+    <a href="dashboard-ag.html"   class="nav-item active"><span class="nav-icon">🏠</span> Dasbor</a>
+    <a href="pasien.html"         class="nav-item"><span class="nav-icon">👥</span> Data Pasien <span class="nav-badge">12</span></a>
+    <div class="sidebar-section">Asuhan Gizi</div>
+    <a href="assessment.html"     class="nav-item"><span class="nav-icon">📋</span> Assessment Gizi</a>
+    <a href="diagnosis.html"      class="nav-item"><span class="nav-icon">🔍</span> Diagnosis Gizi</a>
+    <a href="intervensi.html"     class="nav-item"><span class="nav-icon">🥗</span> Intervensi Gizi</a>
+    <a href="monitoring.html"     class="nav-item"><span class="nav-icon">📈</span> Monitoring</a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="chat-ag.html"        class="nav-item"><span class="nav-icon">💬</span> Pesan <span class="nav-badge">3</span></a>
+    <a href="rujukan.html"        class="nav-item"><span class="nav-icon">🔄</span> Rujukan Pasien</a>
+    <div class="sidebar-bottom">
+      <a href="../index.html" class="logout-btn">⬅ Keluar</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('📣 3 notifikasi baru')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+      <div class="page-header">
+        <h1 id="sapaan-ag">Selamat Pagi 👋</h1>
+        <p>Senin, 9 Mei 2026 · Klinik Gizi RSUP</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card" style="--accent:#4A7C59"><div class="stat-icon">👥</div><div class="stat-val">24</div><div class="stat-label">Pasien Aktif</div><div class="stat-delta">↑ 3 baru bulan ini</div></div>
+        <div class="stat-card" style="--accent:#E07060"><div class="stat-icon">⚠️</div><div class="stat-val">5</div><div class="stat-label">Perlu Perhatian</div><div class="stat-delta">Lab abnormal / BB turun</div></div>
+        <div class="stat-card" style="--accent:#E8A838"><div class="stat-icon">📅</div><div class="stat-val">8</div><div class="stat-label">Konsultasi Hari Ini</div><div class="stat-delta">3 telah selesai</div></div>
+        <div class="stat-card" style="--accent:#4A90C4"><div class="stat-icon">✅</div><div class="stat-val">78%</div><div class="stat-label">Kepatuhan Diet</div><div class="stat-delta">↑ 6% dari bulan lalu</div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⚠️ Pasien Prioritas</div>
+            <a href="pasien.html" class="btn btn-sm btn-secondary">Lihat Semua</a>
+          </div>
+          <div class="card-body" style="padding:0">
+            <table class="data-table">
+              <thead><tr><th>Pasien</th><th>Masalah</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr class="patient-row" onclick="location.href='monitoring.html'"><td><b>Budi Santoso</b><br><small style="color:var(--text-light)">Ginjal Kronik</small></td><td>Kalium ↑</td><td><span class="badge badge-red">Kritis</span></td></tr>
+                <tr class="patient-row" onclick="location.href='monitoring.html'"><td><b>Siti Aminah</b><br><small style="color:var(--text-light)">Hipertensi</small></td><td>BB turun 3kg</td><td><span class="badge badge-amber">Waspada</span></td></tr>
+                <tr class="patient-row" onclick="location.href='monitoring.html'"><td><b>Rudi Haryono</b><br><small style="color:var(--text-light)">Asam Urat</small></td><td>Asupan tinggi purin</td><td><span class="badge badge-amber">Waspada</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">📊 Distribusi Status Gizi</div></div>
+          <div class="card-body">
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Gizi Baik</span><span>14 pasien (58%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:58%"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Gizi Kurang</span><span>5 pasien (21%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:21%;background:var(--amber)"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Gizi Lebih</span><span>3 pasien (12%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:12%;background:var(--coral)"></div></div></div>
+            <div><div class="progress-label"><span>Obesitas</span><span>2 pasien (8%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:8%;background:#C04040"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">📅 Jadwal Konsultasi Hari Ini</div></div>
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Waktu</th><th>Pasien</th><th>Diagnosa</th><th>Tipe</th><th>Aksi</th></tr></thead>
+            <tbody>
+              <tr><td>08:00</td><td><b>Ahmad Fauzi</b></td><td>Ginjal Kronik Std IV</td><td><span class="chip">Luring</span></td><td><span class="badge badge-green">✓ Selesai</span></td></tr>
+              <tr><td>09:30</td><td><b>Dewi Ratnasari</b></td><td>Hipertensi + DM</td><td><span class="chip">Luring</span></td><td><span class="badge badge-green">✓ Selesai</span></td></tr>
+              <tr><td>11:00</td><td><b>Budi Santoso</b></td><td>Ginjal Kronik</td><td><span class="chip">Luring</span></td><td><a href="assessment.html" class="btn btn-sm btn-primary">Mulai →</a></td></tr>
+              <tr><td>13:00</td><td><b>Siti Aminah</b></td><td>Hipertensi</td><td><span class="chip">Daring</span></td><td><a href="chat-ag.html" class="btn btn-sm btn-outline">Chat</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../js/main.js"></script>
+<script>const n=localStorage.getItem("nc_nama")||"Pengguna";const jam=new Date().getHours();const sapa=jam<11?"Selamat Pagi":jam<15?"Selamat Siang":jam<18?"Selamat Sore":"Selamat Malam";document.getElementById("sapaan-ag").textContent=sapa+", "+n+" 👋";</script>
+<script>
+const _nama=localStorage.getItem("nama")||"Pengguna";
+document.getElementById("sapaan-ag").textContent="Selamat Pagi, "+_nama+" 👋";
+</script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

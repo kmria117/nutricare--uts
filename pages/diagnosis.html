@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Diagnosis Gizi</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Sistem Asuhan Gizi</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">👨‍⚕️</div>
+      <div><div class="srb-name">Ns. Sari Rahayu</div><div class="srb-role">Ahli Gizi · RSUP</div></div>
+    </div>
+    <div class="sidebar-section">Utama</div>
+    <a href="dashboard-ag.html" class="nav-item"><span class="nav-icon">🏠</span> Dasbor </a>
+    <a href="pasien.html" class="nav-item"><span class="nav-icon">👥</span> Data Pasien <span class="nav-badge">12</span></a>
+    <div class="sidebar-section">Asuhan Gizi</div>
+    <a href="assessment.html" class="nav-item"><span class="nav-icon">📋</span> Assessment Gizi </a>
+    <a href="diagnosis.html" class="nav-item active"><span class="nav-icon">🔍</span> Diagnosis Gizi </a>
+    <a href="intervensi.html" class="nav-item"><span class="nav-icon">🥗</span> Intervensi Gizi </a>
+    <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Monitoring </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="chat-ag.html" class="nav-item"><span class="nav-icon">💬</span> Pesan <span class="nav-badge">3</span></a>
+    <a href="rujukan.html" class="nav-item"><span class="nav-icon">🔄</span> Rujukan Pasien </a>
+    
+    <div class="sidebar-section">Platform</div>
+    <a href="analisis.html" class="nav-item"><span class="nav-icon">📊</span> Analisis Pengguna</a>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('📣 3 notifikasi baru')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Diagnosis Gizi 🔍</h1><p>Budi Santoso · Berdasarkan hasil assessment</p></div>
+      <div class="alert alert-info">ℹ️ <span>Diagnosis gizi disusun menggunakan format PES (Problem – Etiology – Signs & Symptoms)</span></div>
+      <div class="card"><div class="card-header"><div class="card-title">⚠️ Masalah Teridentifikasi</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px">
+            <span class="chip" style="background:rgba(224,112,96,0.1);color:var(--coral)">Hiperkalemia</span>
+            <span class="chip" style="background:rgba(224,112,96,0.1);color:var(--coral)">Hiperfosfatemia</span>
+            <span class="chip" style="background:rgba(232,168,56,0.1);color:var(--amber)">Hipoalbuminemia</span>
+            <span class="chip" style="background:rgba(232,168,56,0.1);color:var(--amber)">Anemia</span>
+            <span class="chip" style="background:rgba(232,168,56,0.1);color:var(--amber)">Gizi Kurang</span>
+          </div>
+          <div class="form-group"><label class="form-label">Diagnosis Utama (PES)</label>
+            <select class="form-select"><option selected>NI-5.1 Peningkatan kebutuhan zat gizi (protein)</option><option>NI-5.2 Kekurangan asupan protein oral</option><option>NC-3.1 Berat badan kurang</option></select>
+          </div>
+          <div class="form-group"><label class="form-label">Pernyataan Diagnosis Gizi</label>
+            <textarea class="form-textarea">Kekurangan asupan energi dan protein (P) berkaitan dengan penurunan nafsu makan dan pembatasan diet pada kondisi CKD stadium IV (E) ditandai dengan BB 52 kg (BB ideal 58.5 kg), IMT 19.1, albumin 3.1 g/dL, asupan energi 78% dari kebutuhan (S).</textarea>
+          </div>
+          <div class="form-group"><label class="form-label">Diagnosis Tambahan</label>
+            <textarea class="form-textarea" style="min-height:75px">NC-2.2 Perubahan nilai laboratorium — Hiperkalemia (K 5.8 mEq/L) dan Hiperfosfatemia (P 5.9 mg/dL) berkaitan dengan asupan tinggi kalium dan fosfor serta penurunan fungsi ginjal.</textarea>
+          </div>
+          <div style="display:flex;gap:10px">
+            <a href="intervensi.html" class="btn btn-primary" onclick="showToast('✅ Diagnosis tersimpan')">Simpan & Susun Intervensi →</a>
+            <button class="btn btn-outline" onclick="showToast('📄 Cetak diagnosis')">Cetak</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modal-tambah-pasien">
+  <div class="modal"><h2>Tambah Pasien Baru</h2><p>Isi data untuk memulai asuhan gizi</p>
+    <div class="form-row"><div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" placeholder="Nama pasien"></div><div class="form-group"><label class="form-label">Tgl Lahir</label><input class="form-input" type="date"></div></div>
+    <div class="form-group"><label class="form-label">Diagnosa</label><select class="form-select"><option>CKD / Ginjal Kronik</option><option>Hipertensi</option><option>Hiperurisemia</option><option>DM Tipe 2</option></select></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-tambah-pasien')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-tambah-pasien');showToast('✅ Pasien berhasil ditambahkan')">Tambahkan →</button></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

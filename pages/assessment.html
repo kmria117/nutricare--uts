@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Assessment Gizi</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Sistem Asuhan Gizi</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">👨‍⚕️</div>
+      <div><div class="srb-name">Ns. Sari Rahayu</div><div class="srb-role">Ahli Gizi · RSUP</div></div>
+    </div>
+    <div class="sidebar-section">Utama</div>
+    <a href="dashboard-ag.html" class="nav-item"><span class="nav-icon">🏠</span> Dasbor </a>
+    <a href="pasien.html" class="nav-item"><span class="nav-icon">👥</span> Data Pasien <span class="nav-badge">12</span></a>
+    <div class="sidebar-section">Asuhan Gizi</div>
+    <a href="assessment.html" class="nav-item active"><span class="nav-icon">📋</span> Assessment Gizi </a>
+    <a href="diagnosis.html" class="nav-item"><span class="nav-icon">🔍</span> Diagnosis Gizi </a>
+    <a href="intervensi.html" class="nav-item"><span class="nav-icon">🥗</span> Intervensi Gizi </a>
+    <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Monitoring </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="chat-ag.html" class="nav-item"><span class="nav-icon">💬</span> Pesan <span class="nav-badge">3</span></a>
+    <a href="rujukan.html" class="nav-item"><span class="nav-icon">🔄</span> Rujukan Pasien </a>
+    
+    <div class="sidebar-section">Platform</div>
+    <a href="analisis.html" class="nav-item"><span class="nav-icon">📊</span> Analisis Pengguna</a>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('📣 3 notifikasi baru')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Assessment Gizi 📋</h1><p>Budi Santoso · Ginjal Kronik Std IV · 58 tahun</p></div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,'tab-antro','atab')">Antropometri</button>
+        <button class="tab" onclick="switchTab(this,'tab-bio','atab')">Biokimia</button>
+        <button class="tab" onclick="switchTab(this,'tab-fisik','atab')">Fisik Klinis</button>
+        <button class="tab" onclick="switchTab(this,'tab-asupan','atab')">Asupan Makan</button>
+        <button class="tab" onclick="switchTab(this,'tab-riwayat','atab')">Riwayat</button>
+      </div>
+
+      <!-- ANTRO -->
+      <div id="tab-antro" class="atab">
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title">📏 Data Antropometri</div></div>
+            <div class="card-body">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Berat Badan (kg)</label><input class="form-input" id="input-bb" value="52" oninput="hitungBMI()"></div>
+                <div class="form-group"><label class="form-label">Tinggi Badan (cm)</label><input class="form-input" id="input-tb" value="165" oninput="hitungBMI()"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Lingkar Lengan (cm)</label><input class="form-input" value="24"></div>
+                <div class="form-group"><label class="form-label">Lingkar Perut (cm)</label><input class="form-input" value="88"></div>
+              </div>
+              <button class="btn btn-primary" onclick="hitungBMI();showToast('✅ Data tersimpan')">Simpan & Analisis</button>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title">📊 Hasil BMI</div></div>
+            <div class="card-body" style="text-align:center">
+              <div id="bmi-ring" style="width:130px;height:130px;border-radius:50%;background:conic-gradient(var(--sage) 0% 58%,var(--sage-pale) 58% 100%);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+                <div style="width:100px;height:100px;border-radius:50%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                  <div id="bmi-val" style="font-family:Fraunces,serif;font-size:28px;font-weight:700">19.1</div>
+                  <div style="font-size:11px;color:var(--text-light)">BMI</div>
+                </div>
+              </div>
+              <span id="bmi-status" class="badge badge-amber" style="margin-bottom:14px">Gizi Kurang</span>
+              <div class="nutrient-grid">
+                <div class="nutrient-item"><div class="nutrient-name">BB Ideal</div><div class="nutrient-val" id="bb-ideal">58.5 <span class="nutrient-unit">kg</span></div></div>
+                <div class="nutrient-item"><div class="nutrient-name">% BB Ideal</div><div class="nutrient-val">88.9 <span class="nutrient-unit">%</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIOKIMIA -->
+      <div id="tab-bio" class="atab" style="display:none">
+        <div class="card"><div class="card-header"><div class="card-title">🧪 Data Biokimia</div></div>
+          <div class="card-body">
+            <div class="alert alert-danger">⚠️ <span>Beberapa nilai lab di luar batas normal — perlu perhatian segera.</span></div>
+            <div class="form-row-3">
+              <div class="form-group"><label class="form-label">Ureum (mg/dL)</label><input class="form-input" value="85" style="border-color:var(--coral)"><small style="color:var(--coral)">↑ Tinggi (N:15-40)</small></div>
+              <div class="form-group"><label class="form-label">Kreatinin (mg/dL)</label><input class="form-input" value="4.2" style="border-color:var(--coral)"><small style="color:var(--coral)">↑ Tinggi (N:0.7-1.2)</small></div>
+              <div class="form-group"><label class="form-label">eGFR (mL/min)</label><input class="form-input" value="18"><small style="color:var(--coral)">↓ Rendah (N:>60)</small></div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group"><label class="form-label">Kalium / K (mEq/L)</label><input class="form-input" value="5.8" style="border-color:var(--coral)"><small style="color:var(--coral)">↑ Hiperkalemia</small></div>
+              <div class="form-group"><label class="form-label">Natrium / Na (mEq/L)</label><input class="form-input" value="136"></div>
+              <div class="form-group"><label class="form-label">Fosfor (mg/dL)</label><input class="form-input" value="5.9" style="border-color:var(--coral)"><small style="color:var(--coral)">↑ Hiperfosfatemia</small></div>
+            </div>
+            <div class="form-row-3">
+              <div class="form-group"><label class="form-label">Albumin (g/dL)</label><input class="form-input" value="3.1" style="border-color:var(--amber)"><small style="color:var(--amber)">↓ Rendah (N:3.5-5.0)</small></div>
+              <div class="form-group"><label class="form-label">Hemoglobin (g/dL)</label><input class="form-input" value="9.8" style="border-color:var(--amber)"><small style="color:var(--amber)">↓ Anemia</small></div>
+              <div class="form-group"><label class="form-label">Hematokrit (%)</label><input class="form-input" value="30"></div>
+            </div>
+            <button class="btn btn-primary" onclick="showToast('✅ Data lab tersimpan')">Simpan Data Lab</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FISIK -->
+      <div id="tab-fisik" class="atab" style="display:none">
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title">🩺 Pemeriksaan Fisik</div></div>
+            <div class="card-body">
+              <div class="form-row"><div class="form-group"><label class="form-label">Tekanan Darah</label><input class="form-input" value="145/90 mmHg"></div><div class="form-group"><label class="form-label">Nadi (x/mnt)</label><input class="form-input" value="82"></div></div>
+              <div class="form-row"><div class="form-group"><label class="form-label">Suhu (°C)</label><input class="form-input" value="36.8"></div><div class="form-group"><label class="form-label">RR (x/mnt)</label><input class="form-input" value="20"></div></div>
+              <div class="form-group"><label class="form-label">Kondisi Klinis</label>
+                <div style="display:flex;flex-wrap:wrap;gap:10px">
+                  <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked> Edema</label>
+                  <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked> Nafsu makan turun</label>
+                  <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox"> Mual</label>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="showToast('✅ Data fisik tersimpan')">Simpan</button>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title">📋 Temuan Klinis</div></div>
+            <div class="card-body">
+              <div class="alert alert-danger">🔴 <span><b>Hipertensi:</b> TD 145/90 mmHg — diet rendah natrium</span></div>
+              <div class="alert alert-warning">🟡 <span><b>Edema:</b> Perlu pembatasan cairan</span></div>
+              <div class="alert alert-warning">🟡 <span><b>Anoreksia:</b> Nafsu makan menurun</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ASUPAN -->
+      <div id="tab-asupan" class="atab" style="display:none">
+        <div class="card"><div class="card-header"><div class="card-title">🍽️ Recall Asupan 24 Jam</div></div>
+          <div class="card-body">
+            <div class="alert alert-info">ℹ️ <span>Recall diisi bersama pasien saat konsultasi</span></div>
+            <div style="font-weight:600;margin-bottom:10px;font-size:14px">Makan Pagi (07:00)</div>
+            <div class="form-row-3">
+              <div class="form-group"><label class="form-label">Makanan</label><input class="form-input" value="Nasi putih 1 centong"></div>
+              <div class="form-group"><label class="form-label">Lauk</label><input class="form-input" value="Telur rebus 1 btr"></div>
+              <div class="form-group"><label class="form-label">Sayur</label><input class="form-input" value="-"></div>
+            </div>
+            <div style="font-weight:600;margin-bottom:10px;font-size:14px">Makan Siang (12:00)</div>
+            <div class="form-row-3">
+              <div class="form-group"><label class="form-label">Makanan</label><input class="form-input" value="Nasi putih 1 centong"></div>
+              <div class="form-group"><label class="form-label">Lauk</label><input class="form-input" value="Ayam goreng 1 ptg"></div>
+              <div class="form-group"><label class="form-label">Sayur</label><input class="form-input" value="Bayam rebus 1 sdm"></div>
+            </div>
+            <div class="divider"></div>
+            <div style="margin-bottom:10px"><div class="progress-label"><span>Kalium ⚠️</span><span style="color:var(--coral);font-weight:600">2800 / 2000 mg</span></div><div class="progress-wrap"><div class="progress-bar" style="width:100%;background:var(--coral)"></div></div></div>
+            <div style="margin-bottom:10px"><div class="progress-label"><span>Energi</span><span>1240 / 1600 kkal (78%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:78%;background:var(--amber)"></div></div></div>
+            <button class="btn btn-primary" onclick="showToast('✅ Data asupan tersimpan')">Simpan Recall</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIWAYAT -->
+      <div id="tab-riwayat" class="atab" style="display:none">
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title">🏥 Riwayat Penyakit</div></div>
+            <div class="card-body">
+              <div class="form-group"><label class="form-label">Riwayat Dahulu</label>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked> Hipertensi</label>
+                  <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked> DM Tipe 2</label>
+                  <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox"> Asam Urat</label>
+                </div>
+              </div>
+              <div class="form-group"><label class="form-label">Obat yang Dikonsumsi</label><textarea class="form-textarea" style="min-height:70px">Amlodipin 5mg/hari, Furosemid 40mg/hari, CaCO3 500mg 3x/hari</textarea></div>
+              <button class="btn btn-primary" onclick="showToast('✅ Riwayat tersimpan');location.href='diagnosis.html'">Simpan & Lanjut ke Diagnosis →</button>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title">📅 Riwayat Asuhan Gizi</div></div>
+            <div class="card-body">
+              <div class="timeline">
+                <div class="timeline-item"><div class="timeline-dot filled"></div><div class="timeline-date">9 Mei 2026</div><div class="timeline-text"><b>Kunjungan ke-4:</b> BB 52 kg. Lab K 5.8 mEq/L. Konseling batasi kalium.</div></div>
+                <div class="timeline-item"><div class="timeline-dot filled"></div><div class="timeline-date">25 Apr 2026</div><div class="timeline-text"><b>Kunjungan ke-3:</b> BB 53.5 kg. Kepatuhan diet 60%.</div></div>
+                <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">28 Mar 2026</div><div class="timeline-text"><b>Kunjungan ke-1:</b> Assessment awal. Diet 1600 kkal dimulai.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modal-tambah-pasien">
+  <div class="modal"><h2>Tambah Pasien Baru</h2><p>Isi data untuk memulai asuhan gizi</p>
+    <div class="form-row"><div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" placeholder="Nama pasien"></div><div class="form-group"><label class="form-label">Tgl Lahir</label><input class="form-input" type="date"></div></div>
+    <div class="form-group"><label class="form-label">Diagnosa</label><select class="form-select"><option>CKD / Ginjal Kronik</option><option>Hipertensi</option><option>Hiperurisemia</option><option>DM Tipe 2</option></select></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-tambah-pasien')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-tambah-pasien');showToast('✅ Pasien berhasil ditambahkan')">Tambahkan →</button></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

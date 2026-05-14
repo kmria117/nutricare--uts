@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Analisis Pengguna</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Panel Administrasi</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">🛡️</div>
+      <div><div class="srb-name">Admin NutriCare</div><div class="srb-role">Administrator</div></div>
+    </div>
+    <div class="sidebar-section">Analisis</div>
+    <a href="analisis.html" class="nav-item active"><span class="nav-icon">📊</span> Dashboard Analisis</a>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">💬</span> Testimoni</a>
+    <div class="sidebar-section">Kelola</div>
+    <a href="dashboard-ag.html" class="nav-item"><span class="nav-icon">👨‍⚕️</span> Lihat sebagai AG</a>
+    <a href="dashboard-pasien.html" class="nav-item"><span class="nav-icon">🧑</span> Lihat sebagai Pasien</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('📣 Laporan bulanan tersedia')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+      <div class="page-header"><h1>Analisis Pengguna 📊</h1><p>Statistik & distribusi pengguna NutriCare per Mei 2026</p></div>
+
+      <!-- STAT UTAMA -->
+      <div class="stats-row">
+        <div class="stat-card" style="--accent:#4A7C59"><div class="stat-icon">👥</div><div class="stat-val">1,240</div><div class="stat-label">Total Pasien</div><div class="stat-delta">↑ 128 pasien bulan ini</div></div>
+        <div class="stat-card" style="--accent:#4A90C4"><div class="stat-icon">👨‍⚕️</div><div class="stat-val">186</div><div class="stat-label">Ahli Gizi Aktif</div><div class="stat-delta">↑ 12 AG baru</div></div>
+        <div class="stat-card" style="--accent:#E8A838"><div class="stat-icon">💬</div><div class="stat-val">3,482</div><div class="stat-label">Konsultasi Bulan Ini</div><div class="stat-delta">↑ 18% dari bulan lalu</div></div>
+        <div class="stat-card" style="--accent:#6B9E7A"><div class="stat-icon">📋</div><div class="stat-val">8,910</div><div class="stat-label">Log Makan Tercatat</div><div class="stat-delta">Rata-rata 7.1 log/pasien</div></div>
+      </div>
+
+      <div class="grid-2">
+        <!-- DISTRIBUSI STATUS GIZI -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">🥗 Distribusi Status Gizi Pasien</div></div>
+          <div class="card-body">
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Gizi Baik</span><span style="font-weight:600">682 pasien (55%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:55%"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Gizi Kurang</span><span style="font-weight:600">248 pasien (20%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:20%;background:var(--amber)"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Gizi Lebih</span><span style="font-weight:600">186 pasien (15%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:15%;background:var(--amber)"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Obesitas</span><span style="font-weight:600">87 pasien (7%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:7%;background:var(--coral)"></div></div></div>
+            <div><div class="progress-label"><span>Gizi Buruk</span><span style="font-weight:600">37 pasien (3%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:3%;background:#C04040"></div></div></div>
+          </div>
+        </div>
+
+        <!-- DISTRIBUSI PENYAKIT -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">🏥 Distribusi Diagnosa Penyakit</div></div>
+          <div class="card-body">
+            <div style="margin-bottom:14px"><div class="progress-label"><span>🫀 Hipertensi</span><span style="font-weight:600">410 pasien (33%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:33%;background:var(--coral)"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>🫘 Ginjal Kronik (CKD)</span><span style="font-weight:600">298 pasien (24%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:24%;background:var(--sky)"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>🍬 DM Tipe 2</span><span style="font-weight:600">261 pasien (21%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:21%;background:var(--amber)"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>🦴 Asam Urat</span><span style="font-weight:600">186 pasien (15%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:15%;background:var(--sage)"></div></div></div>
+            <div><div class="progress-label"><span>Lainnya</span><span style="font-weight:600">85 pasien (7%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:7%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- KEPATUHAN DIET -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">📈 Tren Kepatuhan Diet (6 Bulan)</div></div>
+          <div class="card-body">
+            <div class="bar-chart" style="height:130px">
+              <div class="bar-col"><div class="bar" style="height:55px"></div><div class="bar-label">Des</div></div>
+              <div class="bar-col"><div class="bar" style="height:62px"></div><div class="bar-label">Jan</div></div>
+              <div class="bar-col"><div class="bar" style="height:70px"></div><div class="bar-label">Feb</div></div>
+              <div class="bar-col"><div class="bar" style="height:78px"></div><div class="bar-label">Mar</div></div>
+              <div class="bar-col"><div class="bar" style="height:85px"></div><div class="bar-label">Apr</div></div>
+              <div class="bar-col"><div class="bar" style="height:96px"></div><div class="bar-label">Mei</div></div>
+            </div>
+            <p style="font-size:12px;color:var(--text-light);margin-top:8px;text-align:center">Kepatuhan diet rata-rata naik dari 58% → 78% dalam 6 bulan terakhir</p>
+          </div>
+        </div>
+
+        <!-- SEBARAN AG -->
+        <div class="card">
+          <div class="card-header"><div class="card-title">👨‍⚕️ Sebaran Ahli Gizi per Fasilitas</div></div>
+          <div class="card-body">
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Rumah Sakit</span><span style="font-weight:600">89 AG (48%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:48%"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Puskesmas</span><span style="font-weight:600">54 AG (29%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:29%;background:var(--sky)"></div></div></div>
+            <div style="margin-bottom:14px"><div class="progress-label"><span>Klinik Mandiri</span><span style="font-weight:600">30 AG (16%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:16%;background:var(--amber)"></div></div></div>
+            <div><div class="progress-label"><span>Praktik Pribadi</span><span style="font-weight:600">13 AG (7%)</span></div><div class="progress-wrap"><div class="progress-bar" style="width:7%"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TABEL AG AKTIF -->
+      <div class="card">
+        <div class="card-header"><div class="card-title">🏆 Top Ahli Gizi Paling Aktif</div><button class="btn btn-sm btn-secondary" onclick="showToast('📄 Laporan diunduh')">Unduh Laporan</button></div>
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Nama AG</th><th>Fasilitas</th><th>Jumlah Pasien</th><th>Konsultasi/bulan</th><th>Rating</th></tr></thead>
+            <tbody>
+              <tr><td><b>Ns. Sari Rahayu, S.Gz</b></td><td>RSUP Jakarta</td><td>24</td><td>96</td><td>⭐ 4.9</td></tr>
+              <tr><td><b>Dr. Dini Pratiwi, M.Gz</b></td><td>Klinik Gizi Sehat</td><td>31</td><td>124</td><td>⭐ 4.8</td></tr>
+              <tr><td><b>Ns. Anita Susanti, S.Gz</b></td><td>Puskesmas Menteng</td><td>18</td><td>72</td><td>⭐ 4.7</td></tr>
+              <tr><td><b>Budi Hartono, S.Gz</b></td><td>RS Medistra</td><td>27</td><td>108</td><td>⭐ 4.8</td></tr>
+              <tr><td><b>Rini Puspita, M.Gz</b></td><td>RSCM Jakarta</td><td>22</td><td>88</td><td>⭐ 4.6</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

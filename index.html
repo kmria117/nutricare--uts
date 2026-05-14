@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Login</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--text);overflow:hidden;}
+.bg{position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 10% 40%,#494a2a,transparent 60%),radial-gradient(ellipse 50% 70% at 90% 80%,#35351a,transparent 60%);}
+.dots{position:fixed;inset:0;background-image:radial-gradient(circle,rgba(211, 213, 168, 0.12) 1px,transparent 1px);background-size:36px 36px;}
+.ring{position:fixed;border-radius:50%;border:1px solid rgba(205, 213, 168, 0.1);}
+.login-wrap{position:relative;z-index:10;display:flex;background:var(--white);border-radius:28px;overflow:hidden;width:min(880px,92vw);box-shadow:0 32px 80px rgba(0,0,0,.35);animation:fadeUp .7s ease both;}
+.login-left{width:340px;background:linear-gradient(155deg,#3f4a2a,#2a2b1c);padding:48px 38px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;flex-shrink:0;}
+.login-left::before{content:'';position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid rgba(208, 213, 168, 0.14);top:-70px;right:-70px;}
+.login-left::after{content:'';position:absolute;width:180px;height:180px;border-radius:50%;border:1px solid rgba(213, 210, 168, 0.09);bottom:-50px;left:-50px;}
+.ll-logo{font-family:'Fraunces',serif;font-size:30px;font-weight:700;color:var(--white);position:relative;z-index:1;}
+.ll-logo span{color:var(--mint);}
+.ll-sub{font-size:11px;color:rgba(255,255,255,.35);letter-spacing:.06em;margin-top:3px;position:relative;z-index:1;}
+.ll-body{position:relative;z-index:1;}
+.ll-title{font-family:'Fraunces',serif;font-size:24px;color:var(--white);font-weight:600;line-height:1.35;margin-bottom:13px;}
+.ll-title em{font-style:italic;color:var(--mint);}
+.ll-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.7;}
+.ll-features{list-style:none;margin-top:20px;}
+.ll-features li{font-size:12px;color:rgba(255,255,255,.45);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:9px;}
+.ll-features li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--mint);flex-shrink:0;}
+.ll-foot{font-size:11px;color:rgba(255,255,255,.18);position:relative;z-index:1;}
+.login-right{flex:1;padding:48px 44px;display:flex;flex-direction:column;justify-content:center;}
+.role-tabs{display:flex;gap:5px;background:var(--cream);border-radius:var(--radius-sm);padding:4px;margin-bottom:28px;width:fit-content;}
+.role-tab{padding:9px 20px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text-light);transition:all .2s;border:none;background:none;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;}
+.role-tab.active{background:var(--white);color:var(--sage);box-shadow:0 2px 10px rgba(0,0,0,.08);font-weight:600;}
+.login-title{font-family:'Fraunces',serif;font-size:27px;font-weight:700;color:var(--text);margin-bottom:5px;}
+.login-subtitle{font-size:13px;color:var(--text-light);margin-bottom:28px;}
+.input-group{position:relative;margin-bottom:14px;}
+.input-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-mid);margin-bottom:6px;display:block;}
+.login-input{width:100%;padding:13px 15px 13px 43px;border:1.5px solid #E0EAE3;border-radius:var(--radius-sm);font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);background:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s;}
+.login-input:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(121, 124, 74, 0.1);background:var(--white);}
+.input-icon{position:absolute;left:13px;bottom:13px;font-size:16px;pointer-events:none;}
+.login-error{background:rgba(224,112,96,.08);border:1px solid rgba(224,112,96,.28);border-radius:var(--radius-sm);padding:10px 13px;font-size:12px;color:var(--coral);margin-bottom:13px;display:none;align-items:center;gap:7px;}
+.login-error.show{display:flex;}
+.btn-login{width:100%;padding:14px;background:var(--sage);color:white;border:none;border-radius:var(--radius-sm);font-size:14px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px;}
+.btn-login:hover{background:var(--sage-light);transform:translateY(-1px);box-shadow:0 8px 24px rgba(124, 124, 74, 0.24);}
+.divider-or{display:flex;align-items:center;gap:12px;margin:16px 0;color:var(--text-light);font-size:12px;}
+.divider-or::before,.divider-or::after{content:'';flex:1;height:1px;background:#E0EAE3;}
+.btn-register{width:100%;padding:12px;background:transparent;color:var(--sage);border:1.5px solid var(--sage);border-radius:var(--radius-sm);font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;}
+.btn-register:hover{background:var(--sage-pale);}
+.quick-links{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;}
+.quick-link{font-size:11px;padding:6px 12px;border-radius:100px;background:var(--cream);color:var(--text-mid);cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.quick-link:hover{background:var(--sage-pale);color:var(--sage);}
+.spinner{display:none;animation:spin .7s linear infinite;}
+.spinner.show{display:inline-block;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.guest-link{margin-top:14px;text-align:center;font-size:12px;color:var(--text-light);}
+.guest-link a{color:var(--sage);text-decoration:none;font-weight:600;}
+.guest-link a:hover{text-decoration:underline;}
+@media(max-width:680px){.login-left{display:none;}.login-right{padding:32px 24px;}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="dots"></div>
+<div class="ring" style="width:500px;height:500px;top:-200px;right:-150px;"></div>
+<div class="ring" style="width:280px;height:280px;bottom:-80px;left:60px;"></div>
+
+<div class="login-wrap">
+  <div class="login-left">
+    <div>
+      <div class="ll-logo">Nutri<span>Care</span></div>
+      <div class="ll-sub">Sistem Manajemen Asuhan Gizi</div>
+    </div>
+    <div class="ll-body">
+      <div class="ll-title">Pantau gizi,<br>tingkatkan <em>kualitas hidup.</em></div>
+      <div class="ll-desc">Platform terpadu untuk pasien dan ahli gizi dalam mengelola asuhan gizi secara digital.</div>
+      <ul class="ll-features">
+        <li>Assessment & Diagnosis Gizi Digital</li>
+        <li>Kalkulasi Kebutuhan Gizi Otomatis</li>
+        <li>Monitoring Asupan Real-time</li>
+        <li>Konsultasi & Chat Langsung</li>
+        <li>Leaflet & Laporan Gizi Otomatis</li>
+      </ul>
+    </div>
+    <div class="ll-foot">© 2026 NutriCare · v1.0</div>
+  </div>
+
+  <div class="login-right">
+    <div class="role-tabs">
+      <button class="role-tab active" id="tab-ag" onclick="switchRole('ag')">👨‍⚕️ Ahli Gizi</button>
+      <button class="role-tab" id="tab-pasien" onclick="switchRole('pasien')">🧑 Pasien</button>
+    </div>
+
+    <div class="login-title">Selamat Datang</div>
+    <div class="login-subtitle" id="login-subtitle">Masuk sebagai <b>Ahli Gizi</b></div>
+
+    <div class="input-group">
+      <label class="input-label">Username / Email</label>
+      <span class="input-icon">👤</span>
+      <input class="login-input" id="inp-user" type="text" placeholder="Masukkan username…">
+    </div>
+    <div class="input-group">
+      <label class="input-label">Password</label>
+      <span class="input-icon">🔒</span>
+      <input class="login-input" id="inp-pass" type="password" placeholder="Masukkan password…" onkeypress="if(event.key==='Enter')doLogin()">
+    </div>
+
+    <div class="login-error" id="login-error">⚠️ <span id="err-msg">Username dan password wajib diisi.</span></div>
+
+    <button class="btn-login" onclick="doLogin()">
+      <span class="spinner" id="spinner">⟳</span>
+      Masuk ke Dashboard →
+    </button>
+
+    <div class="divider-or">atau</div>
+
+    <a href="registrasi.html" class="btn-register">✏️ Daftar Akun Baru</a>
+
+    <!-- <div class="quick-links">
+      <div style="font-size:11px;color:var(--text-light);width:100%;margin-bottom:2px">⚡ Akses cepat demo:</div>
+      <button class="quick-link" onclick="quickLogin('ag')">👨‍⚕️ Masuk sebagai Ahli Gizi</button>
+      <button class="quick-link" onclick="quickLogin('pasien')">🧑 Masuk sebagai Pasien</button>
+    </div> -->
+
+    <div class="guest-link">
+      Ingin cek tanpa akun? <a href="pages/klien-sehat.html">Coba Kalkulator Gizi →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentRole = 'ag';
+
+function switchRole(role) {
+  currentRole = role;
+  document.getElementById('tab-ag').classList.toggle('active', role==='ag');
+  document.getElementById('tab-pasien').classList.toggle('active', role==='pasien');
+  document.getElementById('login-subtitle').innerHTML =
+    role==='ag' ? 'Masuk sebagai <b>Ahli Gizi</b>' : 'Masuk sebagai <b>Pasien</b>';
+  document.getElementById('login-error').classList.remove('show');
+  document.getElementById('inp-user').value = '';
+  document.getElementById('inp-pass').value = '';
+}
+
+function quickLogin(role) {
+  currentRole = role;
+  switchRole(role);
+  document.getElementById('inp-user').value = role==='ag' ? 'ahligizi' : 'budisantoso';
+  document.getElementById('inp-pass').value = role==='ag' ? 'nutricare123' : 'pasien123';
+  doLogin();
+}
+
+function doLogin() {
+  const user = document.getElementById('inp-user').value.trim();
+  const pass = document.getElementById('inp-pass').value;
+  const errEl = document.getElementById('login-error');
+  const spinner = document.getElementById('spinner');
+  if (!user || !pass) {
+    errEl.classList.add('show');
+    document.getElementById('err-msg').textContent = 'Username dan password wajib diisi.';
+    return;
+  }
+  spinner.classList.add('show');
+  errEl.classList.remove('show');
+  setTimeout(() => {
+    spinner.classList.remove('show');
+    localStorage.setItem('nc_nama', user);
+    localStorage.setItem('nc_role', currentRole);
+    window.location.href = currentRole==='ag'
+      ? 'pages/dashboard-ag.html'
+      : 'pages/dashboard-pasien.html';
+  }, 700);
+}
+</script>
+</body>
+</html>

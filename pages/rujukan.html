@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Rujukan Pasien</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Sistem Asuhan Gizi</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">👨‍⚕️</div>
+      <div><div class="srb-name">Ns. Sari Rahayu</div><div class="srb-role">Ahli Gizi · RSUP</div></div>
+    </div>
+    <div class="sidebar-section">Utama</div>
+    <a href="dashboard-ag.html" class="nav-item"><span class="nav-icon">🏠</span> Dasbor </a>
+    <a href="pasien.html" class="nav-item"><span class="nav-icon">👥</span> Data Pasien <span class="nav-badge">12</span></a>
+    <div class="sidebar-section">Asuhan Gizi</div>
+    <a href="assessment.html" class="nav-item"><span class="nav-icon">📋</span> Assessment Gizi </a>
+    <a href="diagnosis.html" class="nav-item"><span class="nav-icon">🔍</span> Diagnosis Gizi </a>
+    <a href="intervensi.html" class="nav-item"><span class="nav-icon">🥗</span> Intervensi Gizi </a>
+    <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Monitoring </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="chat-ag.html" class="nav-item"><span class="nav-icon">💬</span> Pesan <span class="nav-badge">3</span></a>
+    <a href="rujukan.html" class="nav-item active"><span class="nav-icon">🔄</span> Rujukan Pasien </a>
+    
+    <div class="sidebar-section">Platform</div>
+    <a href="analisis.html" class="nav-item"><span class="nav-icon">📊</span> Analisis Pengguna</a>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('📣 3 notifikasi baru')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Rujukan Pasien 🔄</h1><p>Transfer asuhan ke fasilitas lain</p></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><div class="card-title">📤 Buat Rujukan Keluar</div></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Pasien</label><select class="form-select"><option>Budi Santoso</option><option>Siti Aminah</option><option>Rudi Haryono</option></select></div>
+            <div class="form-group"><label class="form-label">Tujuan Rujukan</label><select class="form-select"><option>RS ke Puskesmas (rawat jalan)</option><option>RS ke Klinik Gizi Mandiri</option><option>Puskesmas ke RS</option></select></div>
+            <div class="form-group"><label class="form-label">Pilih Ahli Gizi Tujuan</label>
+              <div class="referral-item"><div class="ref-avatar">A</div><div><div class="ref-name">Ns. Anita Susanti, S.Gz</div><div class="ref-info">Puskesmas Kec. Menteng · 0.8 km</div></div></div>
+              <div class="referral-item"><div class="ref-avatar" style="background:var(--sky)">D</div><div><div class="ref-name">Dr. Dini Pratiwi, M.Gz</div><div class="ref-info">Klinik Gizi Sehat · 2.1 km</div></div></div>
+            </div>
+            <div class="form-group"><label class="form-label">Alasan Rujukan</label><textarea class="form-textarea" placeholder="Tuliskan alasan medis rujukan…"></textarea></div>
+            <button class="btn btn-primary" onclick="showToast('✅ Rujukan berhasil dikirim')">Kirim Rujukan</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">📥 Rujukan Masuk</div></div>
+          <div class="card-body">
+            <div class="alert alert-info">ℹ️ <span>2 rujukan masuk menunggu konfirmasi</span></div>
+            <div class="referral-item" onclick="showToast('✅ Rujukan diterima')">
+              <div class="ref-avatar" style="background:var(--amber)">M</div>
+              <div><div class="ref-name">Maria Ulfa, 43 th</div><div class="ref-info">Dari: Puskesmas Senen · Hipertensi + Obesitas</div></div>
+              <button class="btn btn-sm btn-primary" onclick="event.stopPropagation();showToast('✅ Diterima')">Terima</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modal-tambah-pasien">
+  <div class="modal"><h2>Tambah Pasien Baru</h2><p>Isi data untuk memulai asuhan gizi</p>
+    <div class="form-row"><div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" placeholder="Nama pasien"></div><div class="form-group"><label class="form-label">Tgl Lahir</label><input class="form-input" type="date"></div></div>
+    <div class="form-group"><label class="form-label">Diagnosa</label><select class="form-select"><option>CKD / Ginjal Kronik</option><option>Hipertensi</option><option>Hiperurisemia</option><option>DM Tipe 2</option></select></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-tambah-pasien')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-tambah-pasien');showToast('✅ Pasien berhasil ditambahkan')">Tambahkan →</button></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

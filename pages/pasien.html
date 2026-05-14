@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Data Pasien</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Sistem Asuhan Gizi</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">👨‍⚕️</div>
+      <div><div class="srb-name">Ns. Sari Rahayu</div><div class="srb-role">Ahli Gizi · RSUP</div></div>
+    </div>
+    <div class="sidebar-section">Utama</div>
+    <a href="dashboard-ag.html" class="nav-item"><span class="nav-icon">🏠</span> Dasbor </a>
+    <a href="pasien.html" class="nav-item active"><span class="nav-icon">👥</span> Data Pasien <span class="nav-badge">12</span></a>
+    <div class="sidebar-section">Asuhan Gizi</div>
+    <a href="assessment.html" class="nav-item"><span class="nav-icon">📋</span> Assessment Gizi </a>
+    <a href="diagnosis.html" class="nav-item"><span class="nav-icon">🔍</span> Diagnosis Gizi </a>
+    <a href="intervensi.html" class="nav-item"><span class="nav-icon">🥗</span> Intervensi Gizi </a>
+    <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Monitoring </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="chat-ag.html" class="nav-item"><span class="nav-icon">💬</span> Pesan <span class="nav-badge">3</span></a>
+    <a href="rujukan.html" class="nav-item"><span class="nav-icon">🔄</span> Rujukan Pasien </a>
+    
+    <div class="sidebar-section">Platform</div>
+    <a href="analisis.html" class="nav-item"><span class="nav-icon">📊</span> Analisis Pengguna</a>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('📣 3 notifikasi baru')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Data Pasien 👥</h1><p>Semua pasien yang sedang ditangani</p></div>
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <div class="search-input-wrap" style="flex:1;min-width:180px"><span class="search-icon">🔍</span><input class="form-input" placeholder="Cari nama atau diagnosa…"></div>
+        <select class="form-select" style="width:180px"><option>Semua Diagnosa</option><option>Ginjal Kronik</option><option>Hipertensi</option><option>Asam Urat</option></select>
+        <button class="btn btn-primary" onclick="openModal('modal-tambah-pasien')">+ Tambah Pasien</button>
+      </div>
+      <div class="card">
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Nama</th><th>Diagnosa</th><th>Status Gizi</th><th>Kepatuhan</th><th>Kunjungan</th><th></th></tr></thead>
+            <tbody>
+              <tr class="patient-row"><td><b>Budi Santoso</b><br><small>L / 58 th</small></td><td>Ginjal Kronik Std IV</td><td><span class="badge badge-amber">Gizi Kurang</span></td><td><div class="progress-wrap" style="width:70px"><div class="progress-bar" style="width:45%;background:var(--amber)"></div></div></td><td>5 Mei 2026</td><td><a href="assessment.html" class="btn btn-sm btn-primary">Asesmen →</a></td></tr>
+              <tr class="patient-row"><td><b>Siti Aminah</b><br><small>P / 52 th</small></td><td>Hipertensi Grade II</td><td><span class="badge badge-red">Obesitas</span></td><td><div class="progress-wrap" style="width:70px"><div class="progress-bar" style="width:70%;background:var(--amber)"></div></div></td><td>7 Mei 2026</td><td><a href="monitoring.html" class="btn btn-sm btn-outline">Monitor</a></td></tr>
+              <tr class="patient-row"><td><b>Rudi Haryono</b><br><small>L / 45 th</small></td><td>Hiperurisemia</td><td><span class="badge badge-amber">Gizi Lebih</span></td><td><div class="progress-wrap" style="width:70px"><div class="progress-bar" style="width:60%"></div></div></td><td>8 Mei 2026</td><td><a href="intervensi.html" class="btn btn-sm btn-secondary">Intervensi</a></td></tr>
+              <tr class="patient-row"><td><b>Dewi Ratnasari</b><br><small>P / 48 th</small></td><td>DM Tipe 2 + Hipertensi</td><td><span class="badge badge-green">Gizi Baik</span></td><td><div class="progress-wrap" style="width:70px"><div class="progress-bar" style="width:85%"></div></div></td><td>7 Mei 2026</td><td><a href="monitoring.html" class="btn btn-sm btn-secondary">Laporan</a></td></tr>
+              <tr class="patient-row"><td><b>Ahmad Fauzi</b><br><small>L / 62 th</small></td><td>Ginjal Kronik + DM</td><td><span class="badge badge-red">Gizi Buruk</span></td><td><div class="progress-wrap" style="width:70px"><div class="progress-bar" style="width:30%;background:var(--coral)"></div></div></td><td>9 Mei 2026</td><td><a href="diagnosis.html" class="btn btn-sm btn-danger">Diagnosa!</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modal-tambah-pasien">
+  <div class="modal"><h2>Tambah Pasien Baru</h2><p>Isi data untuk memulai asuhan gizi</p>
+    <div class="form-row"><div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" placeholder="Nama pasien"></div><div class="form-group"><label class="form-label">Tgl Lahir</label><input class="form-input" type="date"></div></div>
+    <div class="form-group"><label class="form-label">Diagnosa</label><select class="form-select"><option>CKD / Ginjal Kronik</option><option>Hipertensi</option><option>Hiperurisemia</option><option>DM Tipe 2</option></select></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-tambah-pasien')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-tambah-pasien');showToast('✅ Pasien berhasil ditambahkan')">Tambahkan →</button></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

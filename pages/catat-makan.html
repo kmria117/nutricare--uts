@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Catat Makan</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Pantau Gizi Anda</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">🧑</div>
+      <div><div class="srb-name">Budi Santoso</div><div class="srb-role">Pasien · Ginjal Kronik</div></div>
+    </div>
+    <a href="dashboard-pasien.html" class="nav-item"><span class="nav-icon">🏠</span> Beranda </a>
+    <a href="diet.html" class="nav-item"><span class="nav-icon">🥗</span> Anjuran Diet </a>
+    <a href="catat-makan.html" class="nav-item active"><span class="nav-icon">📝</span> Catat Makan </a>
+    <a href="laporan-pasien.html" class="nav-item"><span class="nav-icon">📊</span> Laporan Saya </a>
+    <a href="chat-pasien.html" class="nav-item"><span class="nav-icon">💬</span> Tanya Ahli Gizi <span class="nav-badge">1</span></a>
+    <a href="profil-pasien.html" class="nav-item"><span class="nav-icon">👤</span> Profil Saya </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <a href="klien-sehat.html" class="nav-item"><span class="nav-icon">🌿</span> Kalkulator Gizi</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('🔔 Waktunya makan siang!')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Catat Makan 📝</h1><p>Laporan konsumsi harian Anda</p></div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">➕ Tambah Catatan Makan</div></div>
+        <div class="card-body">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Waktu Makan</label><select class="form-select"><option>Makan Pagi</option><option>Snack Pagi</option><option selected>Makan Siang</option><option>Snack Sore</option><option>Makan Malam</option></select></div>
+            <div class="form-group"><label class="form-label">Tanggal</label><input class="form-input" type="date" value="2026-05-09"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Makanan yang Dimakan</label><textarea class="form-textarea" placeholder="Contoh: Nasi putih 1 centong, ayam goreng 1 potong, labu siam rebus 2 sdm"></textarea></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Berat Badan Hari Ini (kg)</label><input class="form-input" type="number" placeholder="52"></div>
+            <div class="form-group"><label class="form-label">Kondisi Hari Ini</label>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+                <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox"> Mual</label>
+                <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" checked> Nafsu makan baik</label>
+                <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox"> Bengkak</label>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="simpanMakan()">Simpan Catatan</button>
+          <div id="apresiasi-box" style="display:none;margin-top:20px;background:linear-gradient(135deg,var(--sage),var(--sage-light));border-radius:var(--radius);padding:24px;color:white;text-align:center;animation:fadeUp .4s ease">
+            <div style="font-size:40px;margin-bottom:10px" id="apresiasi-emoji">🎉</div>
+            <div style="font-family:Fraunces,serif;font-size:20px;font-weight:700;margin-bottom:6px" id="apresiasi-judul">Luar Biasa!</div>
+            <div style="font-size:13px;opacity:.85" id="apresiasi-pesan">Kamu sudah mencatat makan hari ini. Terus semangat menjaga pola makan sehat!</div>
+            <div style="margin-top:16px;display:flex;gap:10px;justify-content:center">
+              <div style="background:rgba(255,255,255,.15);border-radius:var(--radius-sm);padding:10px 18px;font-size:13px">🔥 Streak: <b>4 hari</b></div>
+              <div style="background:rgba(255,255,255,.15);border-radius:var(--radius-sm);padding:10px 18px;font-size:13px">🏆 Poin: <b>+10</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">📋 Riwayat Catatan</div></div>
+        <div class="card-body" style="padding:0">
+          <table class="data-table">
+            <thead><tr><th>Tanggal</th><th>Waktu</th><th>Catatan Makanan</th><th>BB</th></tr></thead>
+            <tbody>
+              <tr><td>9 Mei</td><td>Makan Pagi</td><td>Nasi putih 1 centong, telur rebus 1 btr</td><td>52 kg</td></tr>
+              <tr><td>9 Mei</td><td>Makan Siang</td><td>Nasi + ayam goreng + sayur labu siam</td><td>–</td></tr>
+              <tr><td>8 Mei</td><td>Makan Pagi</td><td>Bubur nasi, tahu kukus</td><td>52.1 kg</td></tr>
+              <tr><td>8 Mei</td><td>Makan Malam</td><td>Nasi ½ centong, ikan kukus</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal-apresiasi">
+  <div class="modal" style="text-align:center">
+    <div style="font-size:64px;margin-bottom:12px" id="apr-icon">🎉</div>
+    <h2 id="apr-title">Hebat!</h2>
+    <p id="apr-msg">Kamu konsisten mencatat asupan makan hari ini.</p>
+    <div style="margin:20px 0">
+      <div class="alert alert-success" id="apr-tip" style="text-align:left"></div>
+    </div>
+    <button class="btn btn-primary" onclick="closeModal('modal-apresiasi')" style="width:100%;justify-content:center">Terima kasih! 💪</button>
+  </div>
+</div>
+<script>
+function simpanCatatan() {
+  const makanan = document.querySelector('.form-textarea').value.trim();
+  if (!makanan) { showToast('⚠️ Isi dulu makanan yang dimakan ya'); return; }
+  showToast('✅ Catatan tersimpan!');
+  const motivasi = [
+    { icon:'🎉', title:'Luar Biasa!', msg:'Kamu konsisten mencatat asupan makan hari ini. Terus pertahankan!', tip:'💡 Tips: Mencatat makanan setiap hari membantu ahli gizi memantau perkembangan Anda lebih akurat.' },
+    { icon:'🌟', title:'Keren!', msg:'Catatan makan Anda hari ini sudah masuk. Semangat terus!', tip:'💡 Tips: Usahakan makan tepat waktu sesuai jadwal yang sudah diberikan ahli gizi Anda.' },
+    { icon:'💪', title:'Bagus Sekali!', msg:'Kamu sudah satu langkah lebih dekat menuju status gizi yang lebih baik!', tip:'💡 Ingat: Batasi kalium hari ini. Hindari pisang, alpukat, dan bayam ya Pak Budi.' },
+    { icon:'🏆', title:'Pertahankan!', msg:'Setiap catatan yang kamu buat membantu pemulihanmu!', tip:'💡 Tips: Minum air sesuai anjuran. Hari ini batas cairan Anda adalah 700 mL.' },
+  ];
+  const m = motivasi[Math.floor(Math.random()*motivasi.length)];
+  document.getElementById('apr-icon').textContent = m.icon;
+  document.getElementById('apr-title').textContent = m.title;
+  document.getElementById('apr-msg').textContent = m.msg;
+  document.getElementById('apr-tip').textContent = m.tip;
+  openModal('modal-apresiasi');
+}
+</script>
+<script src="../js/main.js"></script>
+<script>
+const motivasi = [
+  {emoji:'🎉', judul:'Luar Biasa!', pesan:'Kamu sudah mencatat makan hari ini. Terus semangat menjaga pola makan sehat!'},
+  {emoji:'💪', judul:'Hebat Sekali!', pesan:'Konsistensi adalah kunci. Catat terus asupan harianmu agar ahli gizi bisa memantau perkembanganmu.'},
+  {emoji:'🌟', judul:'Kamu Bisa!', pesan:'Setiap catatan makan yang kamu isi adalah langkah nyata menuju kesehatan yang lebih baik.'},
+  {emoji:'🥗', judul:'Patuh Diet = Sehat!', pesan:'Kerja keras kamu hari ini akan terasa hasilnya. Tetap ikuti anjuran diet dari ahli gizimu ya!'},
+  {emoji:'🏅', judul:'Pencapaian Baru!', pesan:'Kamu semakin konsisten mencatat asupan harianmu. Ahli gizi kamu pasti bangga!'},
+];
+function simpanMakan() {
+  const makanan = document.querySelector('textarea').value.trim();
+  if (!makanan) { showToast('⚠️ Isi dulu makanan yang dikonsumsi'); return; }
+  const m = motivasi[Math.floor(Math.random()*motivasi.length)];
+  document.getElementById('apresiasi-emoji').textContent = m.emoji;
+  document.getElementById('apresiasi-judul').textContent = m.judul;
+  document.getElementById('apresiasi-pesan').textContent = m.pesan;
+  document.getElementById('apresiasi-box').style.display = 'block';
+  document.getElementById('apresiasi-box').scrollIntoView({behavior:'smooth'});
+  showToast('✅ Catatan makan berhasil disimpan!');
+}
+</script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

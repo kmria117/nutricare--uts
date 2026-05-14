@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Kalkulator Gizi Mandiri</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{background:var(--text);min-height:100vh;}
+.bg{position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 10% 40%,#4a482a,transparent 60%);pointer-events:none;}
+.dots{position:fixed;inset:0;background-image:radial-gradient(circle,rgba(213, 203, 168, 0.1) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;}
+.topbar{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid rgba(255,255,255,.08);}
+.logo{font-family:'Fraunces',serif;font-size:22px;color:white;font-weight:700;}
+.logo span{color:var(--mint);}
+.hero{position:relative;z-index:10;text-align:center;padding:48px 20px 32px;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(28px,5vw,52px);color:white;font-weight:700;line-height:1.15;margin-bottom:12px;}
+.hero h1 em{font-style:italic;color:var(--mint);}
+.hero p{font-size:14px;color:rgba(255,255,255,.5);max-width:420px;margin:0 auto;}
+.content{position:relative;z-index:10;max-width:900px;margin:0 auto;padding:0 20px 60px;}
+
+/* CARD OVERRIDE for dark bg */
+.dark-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:28px;margin-bottom:20px;backdrop-filter:blur(8px);}
+.dark-card .card-title{color:white;}
+.dark-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.5);margin-bottom:6px;display:block;}
+.dark-input{width:100%;padding:12px 15px;border:1.5px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);font-size:14px;font-family:'DM Sans',sans-serif;color:white;background:rgba(255,255,255,.08);outline:none;transition:border-color .2s;}
+.dark-input:focus{border-color:var(--mint);}
+.dark-select{width:100%;padding:12px 15px;border:1.5px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);font-size:14px;font-family:'DM Sans',sans-serif;color:white;background:rgba(30,50,35,.95);outline:none;}
+
+/* RESULT CARDS */
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px;}
+.result-item{background:rgba(168,213,181,.12);border:1px solid rgba(168,213,181,.25);border-radius:var(--radius-sm);padding:16px;text-align:center;}
+.result-val{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:white;margin-bottom:4px;}
+.result-label{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;}
+.result-status{font-size:12px;margin-top:6px;font-weight:600;}
+
+/* FOOD GROUPS */
+.food-group{margin-bottom:20px;}
+.food-group-title{font-size:13px;font-weight:700;color:white;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.food-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.food-tag{padding:5px 12px;border-radius:100px;font-size:12px;background:rgba(168,213,181,.15);color:var(--mint);border:1px solid rgba(168,213,181,.25);}
+.food-tag.bad{background:rgba(224,112,96,.15);color:#FF9080;border-color:rgba(224,112,96,.25);}
+
+/* TABS */
+.ktabs{display:flex;gap:4px;background:rgba(255,255,255,.06);border-radius:var(--radius-sm);padding:4px;margin-bottom:24px;width:fit-content;}
+.ktab{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;color:rgba(255,255,255,.5);transition:all .2s;border:none;background:none;font-family:'DM Sans',sans-serif;}
+.ktab.active{background:rgba(168,213,181,.2);color:var(--mint);}
+
+.section-title{font-family:'Fraunces',serif;font-size:22px;color:white;font-weight:600;margin-bottom:16px;}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="dots"></div>
+
+<div class="topbar">
+  <div class="logo">Nutri<span>Care</span></div>
+  <div style="display:flex;gap:10px">
+    <a href="../registrasi.html" class="btn btn-sm btn-outline" style="color:white;border-color:rgba(255,255,255,.3)">Daftar</a>
+    <a href="../index.html" class="btn btn-sm btn-primary">Masuk</a>
+  </div>
+</div>
+
+<div class="hero">
+  <h1>Kalkulator Gizi<br><em>Mandiri</em></h1>
+  <p>Cek status gizi, hitung kebutuhan kalori, dan dapatkan anjuran pola makan sehat — tanpa perlu login.</p>
+</div>
+
+<div class="content">
+  <div class="ktabs">
+    <button class="ktab active" onclick="switchKtab(this,'panel-status')">⚖️ Status Gizi</button>
+    <button class="ktab" onclick="switchKtab(this,'panel-asupan')">🍽️ Kebutuhan Gizi</button>
+    <button class="ktab" onclick="switchKtab(this,'panel-anjuran')">🥗 Anjuran Makan</button>
+  </div>
+
+  <!-- STATUS GIZI -->
+  <div id="panel-status">
+    <div class="dark-card">
+      <div class="card-title" style="color:white;font-family:Fraunces,serif;font-size:18px;margin-bottom:20px">📏 Data Diri</div>
+      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+        <div><label class="dark-label">Berat Badan (kg)</label><input class="dark-input" id="ks-bb" type="number" placeholder="60" oninput="hitungKS()"></div>
+        <div><label class="dark-label">Tinggi Badan (cm)</label><input class="dark-input" id="ks-tb" type="number" placeholder="165" oninput="hitungKS()"></div>
+      </div>
+      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        <div><label class="dark-label">Usia (tahun)</label><input class="dark-input" id="ks-usia" type="number" placeholder="30" oninput="hitungKS()"></div>
+        <div><label class="dark-label">Jenis Kelamin</label><select class="dark-select" id="ks-jk" onchange="hitungKS()"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+        <div><label class="dark-label">Aktivitas</label><select class="dark-select" id="ks-akt" onchange="hitungKS()"><option value="1.2">Bedrest</option><option value="1.375">Ringan</option><option value="1.55" selected>Sedang</option><option value="1.725">Berat</option></select></div>
+      </div>
+    </div>
+
+    <div id="hasil-ks" style="display:none">
+      <div class="result-grid" id="result-grid"></div>
+      <div class="dark-card" id="saran-bmi"></div>
+    </div>
+  </div>
+
+  <!-- KEBUTUHAN GIZI -->
+  <div id="panel-asupan" style="display:none">
+    <div class="dark-card">
+      <div class="card-title" style="color:white;font-family:Fraunces,serif;font-size:18px;margin-bottom:20px">🔢 Kalkulasi Kebutuhan Gizi Harian</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+        <div><label class="dark-label">Berat Badan (kg)</label><input class="dark-input" id="ka-bb" type="number" placeholder="60" oninput="hitungKA()"></div>
+        <div><label class="dark-label">Tinggi Badan (cm)</label><input class="dark-input" id="ka-tb" type="number" placeholder="165" oninput="hitungKA()"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+        <div><label class="dark-label">Usia</label><input class="dark-input" id="ka-usia" type="number" placeholder="30" oninput="hitungKA()"></div>
+        <div><label class="dark-label">Jenis Kelamin</label><select class="dark-select" id="ka-jk" onchange="hitungKA()"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select></div>
+        <div><label class="dark-label">Tingkat Aktivitas</label><select class="dark-select" id="ka-akt" onchange="hitungKA()"><option value="1.2">Bedrest (1.2)</option><option value="1.375">Ringan (1.375)</option><option value="1.55" selected>Sedang (1.55)</option><option value="1.725">Berat (1.725)</option></select></div>
+      </div>
+    </div>
+    <div id="hasil-ka" style="display:none">
+      <div class="result-grid" id="result-ka"></div>
+      <div class="dark-card">
+        <div class="card-title" style="color:white;font-family:Fraunces,serif;font-size:16px;margin-bottom:14px">📅 Estimasi Pembagian Makan</div>
+        <div style="display:flex;flex-direction:column;gap:8px" id="jadwal-ka"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANJURAN MAKAN -->
+  <div id="panel-anjuran" style="display:none">
+    <div class="dark-card">
+      <div class="card-title" style="color:white;font-family:Fraunces,serif;font-size:18px;margin-bottom:6px">🥗 Anjuran Gizi Seimbang</div>
+      <p style="font-size:13px;color:rgba(255,255,255,.45);margin-bottom:20px">Panduan pola makan sehat untuk orang dewasa berdasarkan Pedoman Gizi Seimbang Indonesia</p>
+      <div class="food-group">
+        <div class="food-group-title">🌾 Karbohidrat (3–4 porsi/hari)</div>
+        <div class="food-tags"><span class="food-tag">Nasi merah</span><span class="food-tag">Nasi putih</span><span class="food-tag">Roti gandum</span><span class="food-tag">Oatmeal</span><span class="food-tag">Ubi</span><span class="food-tag">Singkong</span><span class="food-tag">Jagung</span></div>
+      </div>
+      <div class="food-group">
+        <div class="food-group-title">🥩 Protein (2–3 porsi/hari)</div>
+        <div class="food-tags"><span class="food-tag">Ayam tanpa kulit</span><span class="food-tag">Ikan segar</span><span class="food-tag">Telur</span><span class="food-tag">Tahu</span><span class="food-tag">Tempe</span><span class="food-tag">Kacang merah</span><span class="food-tag">Daging sapi (sedikit)</span></div>
+      </div>
+      <div class="food-group">
+        <div class="food-group-title">🥦 Sayuran (3–4 porsi/hari)</div>
+        <div class="food-tags"><span class="food-tag">Bayam</span><span class="food-tag">Brokoli</span><span class="food-tag">Wortel</span><span class="food-tag">Kangkung</span><span class="food-tag">Buncis</span><span class="food-tag">Kembang kol</span><span class="food-tag">Tomat</span></div>
+      </div>
+      <div class="food-group">
+        <div class="food-group-title">🍎 Buah (2–3 porsi/hari)</div>
+        <div class="food-tags"><span class="food-tag">Pisang</span><span class="food-tag">Pepaya</span><span class="food-tag">Apel</span><span class="food-tag">Jeruk</span><span class="food-tag">Mangga</span><span class="food-tag">Semangka</span></div>
+      </div>
+      <div class="food-group">
+        <div class="food-group-title">❌ Batasi / Hindari</div>
+        <div class="food-tags"><span class="food-tag bad">Gorengan berlebih</span><span class="food-tag bad">Minuman manis</span><span class="food-tag bad">Fast food</span><span class="food-tag bad">Garam berlebih</span><span class="food-tag bad">Jeroan</span><span class="food-tag bad">Minuman beralkohol</span></div>
+      </div>
+    </div>
+    <div class="dark-card">
+      <div class="card-title" style="color:white;font-family:Fraunces,serif;font-size:16px;margin-bottom:14px">💡 Tips Hidup Sehat</div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:rgba(168,213,181,.1);border-left:3px solid var(--mint);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 14px;font-size:13px;color:rgba(255,255,255,.7)">💧 Minum air putih minimal <b style="color:white">8 gelas (2 liter)</b> per hari</div>
+        <div style="background:rgba(168,213,181,.1);border-left:3px solid var(--mint);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 14px;font-size:13px;color:rgba(255,255,255,.7)">🏃 Olahraga rutin minimal <b style="color:white">30 menit/hari, 5 hari/minggu</b></div>
+        <div style="background:rgba(168,213,181,.1);border-left:3px solid var(--mint);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 14px;font-size:13px;color:rgba(255,255,255,.7)">🛌 Tidur cukup <b style="color:white">7–9 jam</b> setiap malam</div>
+        <div style="background:rgba(168,213,181,.1);border-left:3px solid var(--mint);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 14px;font-size:13px;color:rgba(255,255,255,.7)">🧂 Batasi garam <b style="color:white">&lt;5 gram/hari</b> (≈1 sendok teh)</div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:20px">
+      <p style="color:rgba(255,255,255,.4);font-size:13px;margin-bottom:16px">Ingin panduan gizi yang lebih personal sesuai kondisi kesehatan Anda?</p>
+      <a href="../registrasi.html" class="btn btn-primary">Daftar & Konsultasi dengan Ahli Gizi →</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="../js/main.js"></script>
+<script>
+function switchKtab(btn, panelId) {
+  document.querySelectorAll('.ktab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  ['panel-status','panel-asupan','panel-anjuran'].forEach(id=>{
+    document.getElementById(id).style.display = id===panelId ? 'block' : 'none';
+  });
+}
+
+function hitungKS() {
+  const bb = parseFloat(document.getElementById('ks-bb').value);
+  const tb = parseFloat(document.getElementById('ks-tb').value);
+  const usia = parseFloat(document.getElementById('ks-usia').value);
+  if (!bb || !tb) return;
+  const bmi = (bb/((tb/100)**2)).toFixed(1);
+  const bbIdeal = ((tb-100)*0.9).toFixed(1);
+  const pctIdeal = ((bb/bbIdeal)*100).toFixed(0);
+
+  let status, warna;
+  if (bmi<18.5){status='Gizi Kurang';warna='#E8A838';}
+  else if(bmi<25){status='Gizi Normal';warna='#4A7C59';}
+  else if(bmi<30){status='Gizi Lebih';warna='#E8A838';}
+  else{status='Obesitas';warna='#E07060';}
+
+  document.getElementById('hasil-ks').style.display='block';
+  document.getElementById('result-grid').innerHTML=`
+    <div class="result-item"><div class="result-val">${bmi}</div><div class="result-label">IMT / BMI</div><div class="result-status" style="color:${warna}">${status}</div></div>
+    <div class="result-item"><div class="result-val">${bbIdeal}</div><div class="result-label">BB Ideal (kg)</div></div>
+    <div class="result-item"><div class="result-val">${pctIdeal}%</div><div class="result-label">% BB Ideal</div></div>
+    <div class="result-item"><div class="result-val">${(bb-bbIdeal>0?'+':'')+(bb-bbIdeal).toFixed(1)}</div><div class="result-label">Selisih BB (kg)</div></div>
+  `;
+
+  const saranMap = {
+    'Gizi Kurang':'⚠️ IMT Anda di bawah normal. Tingkatkan asupan energi dan protein. Konsumsi makanan bergizi tinggi lebih sering. Konsultasikan dengan ahli gizi.',
+    'Gizi Normal':'✅ Selamat! Status gizi Anda normal. Pertahankan pola makan seimbang dan aktivitas fisik rutin.',
+    'Gizi Lebih':'⚠️ IMT Anda sedikit di atas normal. Kurangi makanan tinggi lemak & gula. Tingkatkan aktivitas fisik minimal 30 menit/hari.',
+    'Obesitas':'🔴 IMT Anda termasuk obesitas. Perlu perhatian serius. Segera konsultasikan dengan dokter atau ahli gizi untuk program penurunan BB yang aman.'
+  };
+  document.getElementById('saran-bmi').innerHTML=`<div style="color:rgba(255,255,255,.9);font-size:13px;line-height:1.7">${saranMap[status]}</div>`;
+}
+
+function hitungKA() {
+  const bb = parseFloat(document.getElementById('ka-bb').value);
+  const tb = parseFloat(document.getElementById('ka-tb').value);
+  const usia = parseFloat(document.getElementById('ka-usia').value);
+  const jk = document.getElementById('ka-jk').value;
+  const akt = parseFloat(document.getElementById('ka-akt').value);
+  if (!bb||!tb||!usia) return;
+
+  // Harris-Benedict
+  let bmr;
+  if(jk==='L') bmr = 88.362 + (13.397*bb) + (4.799*tb) - (5.677*usia);
+  else bmr = 447.593 + (9.247*bb) + (3.098*tb) - (4.330*usia);
+  const tdee = Math.round(bmr*akt);
+  const protein = Math.round(bb*0.8);
+  const lemak = Math.round(tdee*0.25/9);
+  const karbo = Math.round((tdee - protein*4 - lemak*9)/4);
+  const cairan = Math.round(bb*35);
+
+  document.getElementById('hasil-ka').style.display='block';
+  document.getElementById('result-ka').innerHTML=`
+    <div class="result-item"><div class="result-val">${tdee}</div><div class="result-label">Energi (kkal)</div></div>
+    <div class="result-item"><div class="result-val">${protein}</div><div class="result-label">Protein (g)</div></div>
+    <div class="result-item"><div class="result-val">${lemak}</div><div class="result-label">Lemak (g)</div></div>
+    <div class="result-item"><div class="result-val">${karbo}</div><div class="result-label">Karbohidrat (g)</div></div>
+    <div class="result-item"><div class="result-val">${cairan}</div><div class="result-label">Cairan (mL)</div></div>
+  `;
+
+  const p25=Math.round(tdee*0.25), p30=Math.round(tdee*0.30), p10=Math.round(tdee*0.10);
+  document.getElementById('jadwal-ka').innerHTML=`
+    <div style="background:rgba(168,213,181,.1);border-radius:var(--radius-sm);padding:12px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:white;font-size:13px">🌅 Makan Pagi (07:00)</b><br><small style="color:rgba(255,255,255,.45)">25% kebutuhan harian</small></div><span style="color:var(--mint);font-weight:700">${p25} kkal</span></div>
+    <div style="background:rgba(168,213,181,.1);border-radius:var(--radius-sm);padding:12px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:white;font-size:13px">☀️ Snack Pagi (10:00)</b><br><small style="color:rgba(255,255,255,.45)">10% kebutuhan harian</small></div><span style="color:var(--mint);font-weight:700">${p10} kkal</span></div>
+    <div style="background:rgba(168,213,181,.1);border-radius:var(--radius-sm);padding:12px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:white;font-size:13px">🌞 Makan Siang (12:00)</b><br><small style="color:rgba(255,255,255,.45)">30% kebutuhan harian</small></div><span style="color:var(--mint);font-weight:700">${p30} kkal</span></div>
+    <div style="background:rgba(168,213,181,.1);border-radius:var(--radius-sm);padding:12px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:white;font-size:13px">🌤 Snack Sore (15:30)</b><br><small style="color:rgba(255,255,255,.45)">10% kebutuhan harian</small></div><span style="color:var(--mint);font-weight:700">${p10} kkal</span></div>
+    <div style="background:rgba(168,213,181,.1);border-radius:var(--radius-sm);padding:12px;display:flex;justify-content:space-between;align-items:center"><div><b style="color:white;font-size:13px">🌙 Makan Malam (19:00)</b><br><small style="color:rgba(255,255,255,.45)">25% kebutuhan harian</small></div><span style="color:var(--mint);font-weight:700">${p25} kkal</span></div>
+  `;
+}
+</script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

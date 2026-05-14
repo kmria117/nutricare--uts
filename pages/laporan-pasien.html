@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Laporan Saya</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Pantau Gizi Anda</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">🧑</div>
+      <div><div class="srb-name">Budi Santoso</div><div class="srb-role">Pasien · Ginjal Kronik</div></div>
+    </div>
+    <a href="dashboard-pasien.html" class="nav-item"><span class="nav-icon">🏠</span> Beranda </a>
+    <a href="diet.html" class="nav-item"><span class="nav-icon">🥗</span> Anjuran Diet </a>
+    <a href="catat-makan.html" class="nav-item"><span class="nav-icon">📝</span> Catat Makan </a>
+    <a href="laporan-pasien.html" class="nav-item active"><span class="nav-icon">📊</span> Laporan Saya </a>
+    <a href="chat-pasien.html" class="nav-item"><span class="nav-icon">💬</span> Tanya Ahli Gizi <span class="nav-badge">1</span></a>
+    <a href="profil-pasien.html" class="nav-item"><span class="nav-icon">👤</span> Profil Saya </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <a href="klien-sehat.html" class="nav-item"><span class="nav-icon">🌿</span> Kalkulator Gizi</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('🔔 Waktunya makan siang!')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Laporan Perkembangan 📊</h1><p>Pantau progres kesehatan Anda</p></div>
+      <div class="stats-row">
+        <div class="stat-card" style="--accent:#4A7C59"><div class="stat-icon">📅</div><div class="stat-val">15</div><div class="stat-label">Hari Terpantau</div></div>
+        <div class="stat-card" style="--accent:#E8A838"><div class="stat-icon">🏆</div><div class="stat-val">60%</div><div class="stat-label">Kepatuhan Diet</div></div>
+        <div class="stat-card" style="--accent:#E07060"><div class="stat-icon">⚖️</div><div class="stat-val">−2.5 kg</div><div class="stat-label">Perubahan BB</div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">📈 Tren Berat Badan (6 Minggu)</div></div>
+        <div class="card-body">
+          <div class="bar-chart" style="height:140px">
+            <div class="bar-col"><div class="bar" style="height:90px"></div><div class="bar-label">28 Mar</div></div>
+            <div class="bar-col"><div class="bar" style="height:96px"></div><div class="bar-label">10 Apr</div></div>
+            <div class="bar-col"><div class="bar" style="height:90px"></div><div class="bar-label">25 Apr</div></div>
+            <div class="bar-col"><div class="bar amber" style="height:80px"></div><div class="bar-label">1 Mei</div></div>
+            <div class="bar-col"><div class="bar coral" style="height:74px"></div><div class="bar-label">9 Mei</div></div>
+          </div>
+          <p style="font-size:12px;color:var(--text-light);margin-top:8px;text-align:center">BB turun dari 54.5 kg → 52.0 kg. Harap segera laporkan ke Ahli Gizi Anda.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">🧪 Hasil Lab Terakhir (5 Mei 2026)</div></div>
+        <div class="card-body">
+          <div class="nutrient-grid">
+            <div class="nutrient-item" style="border-left:3px solid var(--coral)"><div class="nutrient-name">Kalium (K)</div><div class="nutrient-val" style="color:var(--coral)">5.8 <span class="nutrient-unit">mEq/L</span></div><small style="color:var(--coral)">↑ Tinggi</small></div>
+            <div class="nutrient-item" style="border-left:3px solid var(--coral)"><div class="nutrient-name">Fosfor</div><div class="nutrient-val" style="color:var(--coral)">5.9 <span class="nutrient-unit">mg/dL</span></div><small style="color:var(--coral)">↑ Tinggi</small></div>
+            <div class="nutrient-item" style="border-left:3px solid var(--amber)"><div class="nutrient-name">Albumin</div><div class="nutrient-val" style="color:var(--amber)">3.1 <span class="nutrient-unit">g/dL</span></div><small style="color:var(--amber)">↓ Rendah</small></div>
+            <div class="nutrient-item" style="border-left:3px solid var(--sage)"><div class="nutrient-name">Natrium</div><div class="nutrient-val">136 <span class="nutrient-unit">mEq/L</span></div><small style="color:var(--sage)">Normal</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

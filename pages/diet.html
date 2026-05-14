@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Anjuran Diet</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Pantau Gizi Anda</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">🧑</div>
+      <div><div class="srb-name">Budi Santoso</div><div class="srb-role">Pasien · Ginjal Kronik</div></div>
+    </div>
+    <a href="dashboard-pasien.html" class="nav-item"><span class="nav-icon">🏠</span> Beranda </a>
+    <a href="diet.html" class="nav-item active"><span class="nav-icon">🥗</span> Anjuran Diet </a>
+    <a href="catat-makan.html" class="nav-item"><span class="nav-icon">📝</span> Catat Makan </a>
+    <a href="laporan-pasien.html" class="nav-item"><span class="nav-icon">📊</span> Laporan Saya </a>
+    <a href="chat-pasien.html" class="nav-item"><span class="nav-icon">💬</span> Tanya Ahli Gizi <span class="nav-badge">1</span></a>
+    <a href="profil-pasien.html" class="nav-item"><span class="nav-icon">👤</span> Profil Saya </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <a href="klien-sehat.html" class="nav-item"><span class="nav-icon">🌿</span> Kalkulator Gizi</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('🔔 Waktunya makan siang!')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Anjuran Diet 🥗</h1><p>Diet khusus Ginjal Kronik Anda dari Ns. Sari Rahayu</p></div>
+      <div class="grid-2">
+        <div class="leaflet-card">
+          <div class="leaflet-title">Diet Ginjal Kronik</div>
+          <div class="leaflet-sub">Ns. Sari Rahayu, S.Gz · 9 Mei 2026</div>
+          <div style="background:rgba(255,255,255,.15);border-radius:var(--radius-sm);padding:14px;margin-bottom:14px">
+            <div style="font-size:11px;opacity:.7;margin-bottom:8px">KEBUTUHAN HARIAN</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+              <div><b>1,624 kkal</b><br><small style="opacity:.7">Energi</small></div>
+              <div><b>43 g</b><br><small style="opacity:.7">Protein</small></div>
+              <div><b>&lt;2,000 mg</b><br><small style="opacity:.7">Kalium</small></div>
+              <div><b>&lt;800 mg</b><br><small style="opacity:.7">Fosfor</small></div>
+              <div><b>&lt;1,500 mg</b><br><small style="opacity:.7">Natrium</small></div>
+              <div><b>700 mL</b><br><small style="opacity:.7">Cairan/hari</small></div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><div style="font-size:11px;opacity:.7;margin-bottom:7px">✅ BOLEH</div><ul class="leaflet-list"><li>Nasi putih, bihun</li><li>Putih telur</li><li>Ayam tanpa kulit</li><li>Wortel, labu siam</li><li>Apel, pir kecil</li></ul></div>
+            <div><div style="font-size:11px;opacity:.7;margin-bottom:7px">❌ HINDARI</div><ul class="leaflet-list"><li>Pisang, alpukat</li><li>Bayam, kentang</li><li>Susu, keju</li><li>Garam berlebih</li><li>Makanan kaleng</li></ul></div>
+          </div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-header"><div class="card-title">⏰ Jadwal Makan</div></div>
+            <div class="card-body">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="background:var(--cream);border-radius:var(--radius-sm);padding:12px;display:flex;align-items:center;gap:11px"><div style="font-size:18px">🌅</div><div><b style="font-size:13px">07:00 – Makan Pagi</b><br><small style="color:var(--text-light)">Nasi + lauk protein + sayur</small></div><span class="badge badge-sky" style="margin-left:auto">~400 kkal</span></div>
+                <div style="background:var(--cream);border-radius:var(--radius-sm);padding:12px;display:flex;align-items:center;gap:11px"><div style="font-size:18px">☀️</div><div><b style="font-size:13px">10:00 – Snack Pagi</b><br><small style="color:var(--text-light)">Roti tawar 2 lembar + selai</small></div><span class="badge badge-sky" style="margin-left:auto">~150 kkal</span></div>
+                <div style="background:var(--cream);border-radius:var(--radius-sm);padding:12px;display:flex;align-items:center;gap:11px"><div style="font-size:18px">🌞</div><div><b style="font-size:13px">12:00 – Makan Siang</b><br><small style="color:var(--text-light)">Nasi 1.5 centong + lauk + sayur rebus</small></div><span class="badge badge-sky" style="margin-left:auto">~500 kkal</span></div>
+                <div style="background:var(--cream);border-radius:var(--radius-sm);padding:12px;display:flex;align-items:center;gap:11px"><div style="font-size:18px">🌤</div><div><b style="font-size:13px">15:30 – Snack Sore</b><br><small style="color:var(--text-light)">Apel/pir kecil 1 buah</small></div><span class="badge badge-sky" style="margin-left:auto">~100 kkal</span></div>
+                <div style="background:var(--cream);border-radius:var(--radius-sm);padding:12px;display:flex;align-items:center;gap:11px"><div style="font-size:18px">🌙</div><div><b style="font-size:13px">19:00 – Makan Malam</b><br><small style="color:var(--text-light)">Nasi 1 centong + lauk + sayur</small></div><span class="badge badge-sky" style="margin-left:auto">~474 kkal</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">💡 Tips Hari Ini</div></div>
+            <div class="card-body">
+              <div class="alert alert-success">🌿 <span>Cuci sayuran lebih lama di air mengalir untuk mengurangi kandungan kalium.</span></div>
+              <div class="alert alert-warning">💧 <span>Batas cairan hari ini 700 mL — hitung semua minuman termasuk sup dan kuah.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

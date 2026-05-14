@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Intervensi Gizi</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu" onclick="toggleSidebar()">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">Nutri<span>Care</span></div>
+    <div class="sidebar-tagline">Sistem Asuhan Gizi</div>
+    <div class="sidebar-role-badge">
+      <div class="srb-avatar">👨‍⚕️</div>
+      <div><div class="srb-name">Ns. Sari Rahayu</div><div class="srb-role">Ahli Gizi · RSUP</div></div>
+    </div>
+    <div class="sidebar-section">Utama</div>
+    <a href="dashboard-ag.html" class="nav-item"><span class="nav-icon">🏠</span> Dasbor </a>
+    <a href="pasien.html" class="nav-item"><span class="nav-icon">👥</span> Data Pasien <span class="nav-badge">12</span></a>
+    <div class="sidebar-section">Asuhan Gizi</div>
+    <a href="assessment.html" class="nav-item"><span class="nav-icon">📋</span> Assessment Gizi </a>
+    <a href="diagnosis.html" class="nav-item"><span class="nav-icon">🔍</span> Diagnosis Gizi </a>
+    <a href="intervensi.html" class="nav-item active"><span class="nav-icon">🥗</span> Intervensi Gizi </a>
+    <a href="monitoring.html" class="nav-item"><span class="nav-icon">📈</span> Monitoring </a>
+    <div class="sidebar-section">Lainnya</div>
+    <a href="chat-ag.html" class="nav-item"><span class="nav-icon">💬</span> Pesan <span class="nav-badge">3</span></a>
+    <a href="rujukan.html" class="nav-item"><span class="nav-icon">🔄</span> Rujukan Pasien </a>
+    
+    <div class="sidebar-section">Platform</div>
+    <a href="analisis.html" class="nav-item"><span class="nav-icon">📊</span> Analisis Pengguna</a>
+    <a href="testimoni.html" class="nav-item"><span class="nav-icon">⭐</span> Testimoni</a>
+    <div class="sidebar-bottom"><a href="../index.html" class="logout-btn">⬅ Keluar</a></div>
+  </aside>
+  <div class="main-content">
+    <div class="top-bar">
+      <button class="notif-btn" onclick="showToast('📣 3 notifikasi baru')">🔔<span class="notif-dot"></span></button>
+    </div>
+    <div class="page-wrap">
+
+      <div class="page-header"><h1>Intervensi Gizi 🥗</h1><p>Kalkulasi & rencana diet untuk Budi Santoso</p></div>
+      <div class="grid-2">
+        <div class="card"><div class="card-header"><div class="card-title">🔢 Kalkulasi Kebutuhan</div></div>
+          <div class="card-body">
+            <div class="form-row"><div class="form-group"><label class="form-label">Metode</label><select class="form-select"><option selected>Konsensus PERNEFRI (Ginjal)</option><option>Harris-Benedict</option><option>Mifflin St-Jeor</option></select></div><div class="form-group"><label class="form-label">Faktor Aktivitas</label><select class="form-select"><option>Bedrest (1.2)</option><option selected>Ringan (1.3)</option><option>Sedang (1.5)</option></select></div></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('⚡ Kebutuhan gizi dikalkulasi ulang')">⚡ Hitung Kebutuhan</button>
+          </div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title">📊 Hasil Kalkulasi</div></div>
+          <div class="card-body">
+            <div class="nutrient-grid">
+              <div class="nutrient-item"><div class="nutrient-name">Energi</div><div class="nutrient-val">1,624 <span class="nutrient-unit">kkal</span></div></div>
+              <div class="nutrient-item"><div class="nutrient-name">Protein</div><div class="nutrient-val">43.4 <span class="nutrient-unit">g</span></div></div>
+              <div class="nutrient-item"><div class="nutrient-name">Kalium</div><div class="nutrient-val">&lt;2,000 <span class="nutrient-unit">mg</span></div></div>
+              <div class="nutrient-item"><div class="nutrient-name">Fosfor</div><div class="nutrient-val">&lt;800 <span class="nutrient-unit">mg</span></div></div>
+              <div class="nutrient-item"><div class="nutrient-name">Natrium</div><div class="nutrient-val">&lt;1,500 <span class="nutrient-unit">mg</span></div></div>
+              <div class="nutrient-item"><div class="nutrient-name">Cairan</div><div class="nutrient-val">700 <span class="nutrient-unit">mL</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card"><div class="card-header"><div class="card-title">🍽️ Pembagian Makan Sehari</div></div>
+        <div class="card-body">
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="background:var(--cream);border-radius:var(--radius-sm);padding:13px;display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:13px">Makan Pagi (07:00)</b><br><small style="color:var(--text-light)">Nasi 1 centong + lauk protein + sayur rendah kalium</small></div><span class="badge badge-sky">~400 kkal</span></div>
+            <div style="background:var(--cream);border-radius:var(--radius-sm);padding:13px;display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:13px">Snack Pagi (10:00)</b><br><small style="color:var(--text-light)">Roti tawar + selai rendah kalium</small></div><span class="badge badge-sky">~150 kkal</span></div>
+            <div style="background:var(--cream);border-radius:var(--radius-sm);padding:13px;display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:13px">Makan Siang (12:00)</b><br><small style="color:var(--text-light)">Nasi 1.5 centong + lauk utama + sayur rebus</small></div><span class="badge badge-sky">~500 kkal</span></div>
+            <div style="background:var(--cream);border-radius:var(--radius-sm);padding:13px;display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:13px">Makan Malam (19:00)</b><br><small style="color:var(--text-light)">Nasi 1 centong + lauk + sayur</small></div><span class="badge badge-sky">~574 kkal</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="leaflet-card">
+        <div class="leaflet-title">📋 Leaflet Diet Ginjal — Budi Santoso</div>
+        <div class="leaflet-sub">CKD Stadium IV · Disusun 9 Mei 2026</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div><div style="font-size:11px;font-weight:700;opacity:.75;margin-bottom:8px;text-transform:uppercase">✅ Boleh</div><ul class="leaflet-list"><li>Nasi putih, bihun</li><li>Putih telur</li><li>Ayam tanpa kulit</li><li>Wortel, labu siam</li><li>Apel, pir kecil</li></ul></div>
+          <div><div style="font-size:11px;font-weight:700;opacity:.75;margin-bottom:8px;text-transform:uppercase">❌ Hindari</div><ul class="leaflet-list"><li>Pisang, alpukat</li><li>Bayam, kentang</li><li>Susu, keju</li><li>Garam berlebih</li><li>Makanan kaleng</li></ul></div>
+        </div>
+        <button class="btn" style="background:rgba(255,255,255,.2);color:white;margin-top:14px" onclick="showToast('📄 Leaflet dicetak')">Cetak Leaflet</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modal-tambah-pasien">
+  <div class="modal"><h2>Tambah Pasien Baru</h2><p>Isi data untuk memulai asuhan gizi</p>
+    <div class="form-row"><div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" placeholder="Nama pasien"></div><div class="form-group"><label class="form-label">Tgl Lahir</label><input class="form-input" type="date"></div></div>
+    <div class="form-group"><label class="form-label">Diagnosa</label><select class="form-select"><option>CKD / Ginjal Kronik</option><option>Hipertensi</option><option>Hiperurisemia</option><option>DM Tipe 2</option></select></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="closeModal('modal-tambah-pasien')">Batal</button><button class="btn btn-primary" onclick="closeModal('modal-tambah-pasien');showToast('✅ Pasien berhasil ditambahkan')">Tambahkan →</button></div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>

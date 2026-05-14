@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Registrasi</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--text);overflow-x:hidden;padding:32px 16px;}
+.bg{position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 10% 40%,#494a2a,transparent 60%),radial-gradient(ellipse 50% 70% at 90% 80%,#1A3525,transparent 60%);}
+.dots{position:fixed;inset:0;background-image:radial-gradient(circle,rgba(209, 213, 168, 0.12) 1px,transparent 1px);background-size:36px 36px;}
+.reg-wrap{position:relative;z-index:10;background:var(--white);border-radius:28px;width:min(700px,95vw);box-shadow:0 32px 80px rgba(0,0,0,.35);animation:fadeUp .7s ease both;overflow:hidden;}
+.reg-top{background:linear-gradient(135deg,#4a4a2a,#2a2b1c);padding:32px 40px;display:flex;align-items:center;justify-content:space-between;}
+.reg-logo{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:white;}
+.reg-logo span{color:var(--mint);}
+.reg-body{padding:36px 40px;}
+.reg-title{font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--text);margin-bottom:5px;}
+.reg-sub{font-size:13px;color:var(--text-light);margin-bottom:28px;}
+.role-tabs{display:flex;gap:5px;background:var(--cream);border-radius:var(--radius-sm);padding:4px;margin-bottom:28px;width:fit-content;}
+.role-tab{padding:9px 20px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;color:var(--text-light);transition:all .2s;border:none;background:none;font-family:'DM Sans',sans-serif;}
+.role-tab.active{background:var(--white);color:var(--sage);box-shadow:0 2px 10px rgba(0,0,0,.08);font-weight:600;}
+.step-bar{display:flex;align-items:center;gap:0;margin-bottom:28px;}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-light);}
+.step.active{color:var(--sage);font-weight:600;}
+.step.done{color:var(--sage);}
+.step-num{width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.step.done .step-num{background:var(--sage);border-color:var(--sage);color:white;}
+.step-line{flex:1;height:2px;background:#E0EAE3;margin:0 8px;}
+.step-line.done{background:var(--sage);}
+.form-panel{display:none;}
+.form-panel.active{display:block;}
+.reg-footer{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:20px;border-top:1px solid var(--sage-pale);}
+.login-link{font-size:13px;color:var(--text-light);}
+.login-link a{color:var(--sage);text-decoration:none;font-weight:600;}
+.success-screen{text-align:center;padding:48px 20px;display:none;}
+.success-screen.show{display:block;}
+.success-icon{font-size:64px;margin-bottom:16px;}
+.success-title{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.success-sub{font-size:14px;color:var(--text-light);margin-bottom:28px;}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="dots"></div>
+
+<div class="reg-wrap">
+  <div class="reg-top">
+    <div class="reg-logo">Nutri<span>Care</span></div>
+    <a href="index.html" style="color:rgba(255,255,255,.5);font-size:12px;text-decoration:none;">← Kembali Login</a>
+  </div>
+  <div class="reg-body">
+    <!-- SUCCESS -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-icon">🎉</div>
+      <div class="success-title">Akun Berhasil Dibuat!</div>
+      <div class="success-sub">Selamat datang di NutriCare. Silakan masuk dengan akun yang sudah kamu daftarkan.</div>
+      <a href="index.html" class="btn btn-primary" style="display:inline-flex">Masuk Sekarang →</a>
+    </div>
+
+    <!-- FORM -->
+    <div id="reg-form-wrap">
+      <div class="reg-title">Buat Akun Baru</div>
+      <div class="reg-sub">Daftar sebagai Ahli Gizi atau Pasien</div>
+
+      <div class="role-tabs">
+        <button class="role-tab active" id="rtab-ag" onclick="switchRegRole('ag')">👨‍⚕️ Ahli Gizi</button>
+        <button class="role-tab" id="rtab-pasien" onclick="switchRegRole('pasien')">🧑 Pasien</button>
+      </div>
+
+      <!-- STEP BAR -->
+      <div class="step-bar">
+        <div class="step active" id="s1"><div class="step-num">1</div> Data Akun</div>
+        <div class="step-line" id="sl1"></div>
+        <div class="step" id="s2"><div class="step-num">2</div> Data Pribadi</div>
+        <div class="step-line" id="sl2"></div>
+        <div class="step" id="s3"><div class="step-num">3</div> <span id="s3-label">Data Klinis</span></div>
+      </div>
+
+      <!-- STEP 1: DATA AKUN -->
+      <div class="form-panel active" id="panel-1">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Username</label><input class="form-input" id="reg-username" placeholder="Buat username unik"></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="reg-email" type="email" placeholder="email@contoh.com"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Password</label><input class="form-input" id="reg-pass" type="password" placeholder="Min. 8 karakter"></div>
+          <div class="form-group"><label class="form-label">Konfirmasi Password</label><input class="form-input" id="reg-pass2" type="password" placeholder="Ulangi password"></div>
+        </div>
+        <div id="err-1" class="alert alert-danger" style="display:none"></div>
+        <div class="reg-footer">
+          <div class="login-link">Sudah punya akun? <a href="index.html">Masuk di sini</a></div>
+          <button class="btn btn-primary" onclick="nextStep(1)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: DATA PRIBADI -->
+      <div class="form-panel" id="panel-2">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-input" id="reg-nama" placeholder="Nama lengkap sesuai KTP"></div>
+          <div class="form-group"><label class="form-label">No. HP</label><input class="form-input" id="reg-hp" placeholder="08xx-xxxx-xxxx"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Tanggal Lahir</label><input class="form-input" id="reg-tgl" type="date"></div>
+          <div class="form-group"><label class="form-label">Jenis Kelamin</label><select class="form-select"><option>Laki-laki</option><option>Perempuan</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">Alamat</label><textarea class="form-textarea" style="min-height:70px" placeholder="Alamat lengkap…"></textarea></div>
+        <div id="err-2" class="alert alert-danger" style="display:none"></div>
+        <div class="reg-footer">
+          <button class="btn btn-outline" onclick="prevStep(2)">← Kembali</button>
+          <button class="btn btn-primary" onclick="nextStep(2)">Lanjut →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: DATA KLINIS (berubah sesuai role) -->
+      <div class="form-panel" id="panel-3">
+        <!-- Untuk AG -->
+        <div id="panel-ag">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">No. STR (Surat Tanda Registrasi)</label><input class="form-input" placeholder="Nomor STR Ahli Gizi"></div>
+            <div class="form-group"><label class="form-label">Tempat Praktik</label><input class="form-input" placeholder="Nama RS / Klinik / Puskesmas"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Spesialisasi</label><select class="form-select"><option>Gizi Klinik Umum</option><option>Gizi Anak</option><option>Gizi Penyakit Ginjal</option><option>Gizi Diabetes & Metabolik</option><option>Gizi Kardiovaskular</option></select></div>
+            <div class="form-group"><label class="form-label">Pengalaman (tahun)</label><input class="form-input" type="number" placeholder="5"></div>
+          </div>
+        </div>
+        <!-- Untuk Pasien -->
+        <div id="panel-pasien-reg" style="display:none">
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Diagnosa Medis</label><select class="form-select"><option>CKD / Ginjal Kronik</option><option>Hipertensi</option><option>Hiperurisemia (Asam Urat)</option><option>DM Tipe 2</option><option>Lainnya / Belum terdiagnosa</option></select></div>
+            <div class="form-group"><label class="form-label">Ahli Gizi Pendamping</label><select class="form-select"><option>Ns. Sari Rahayu, S.Gz — RSUP</option><option>Ns. Anita Susanti, S.Gz — Puskesmas</option><option>Dr. Dini Pratiwi, M.Gz — Klinik</option><option>Belum ada (cari nanti)</option></select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Tinggi Badan (cm)</label><input class="form-input" type="number" placeholder="165"></div>
+            <div class="form-group"><label class="form-label">Berat Badan (kg)</label><input class="form-input" type="number" placeholder="60"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Alergi / Pantangan Makan</label><input class="form-input" placeholder="Contoh: Seafood, Kacang (kosongkan jika tidak ada)"></div>
+        </div>
+
+        <div style="margin-top:16px">
+          <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;cursor:pointer">
+            <input type="checkbox" id="reg-agree" style="margin-top:2px">
+            <span>Saya menyetujui <b>Syarat & Ketentuan</b> serta <b>Kebijakan Privasi</b> NutriCare</span>
+          </label>
+        </div>
+        <div id="err-3" class="alert alert-danger" style="display:none;margin-top:12px"></div>
+        <div class="reg-footer">
+          <button class="btn btn-outline" onclick="prevStep(3)">← Kembali</button>
+          <button class="btn btn-primary" onclick="submitReg()">🎉 Buat Akun</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let regRole = 'ag';
+let currentStep = 1;
+
+function switchRegRole(role) {
+  regRole = role;
+  document.getElementById('rtab-ag').classList.toggle('active', role==='ag');
+  document.getElementById('rtab-pasien').classList.toggle('active', role==='pasien');
+  document.getElementById('panel-ag').style.display = role==='ag' ? 'block' : 'none';
+  document.getElementById('panel-pasien-reg').style.display = role==='pasien' ? 'block' : 'none';
+  document.getElementById('s3-label').textContent = role==='ag' ? 'Data Profesi' : 'Data Klinis';
+}
+
+function nextStep(from) {
+  const err = document.getElementById('err-'+from);
+  err.style.display = 'none';
+  if (from===1) {
+    const u = document.getElementById('reg-username').value.trim();
+    const e = document.getElementById('reg-email').value.trim();
+    const p = document.getElementById('reg-pass').value;
+    const p2 = document.getElementById('reg-pass2').value;
+    if (!u || !e) { err.textContent='⚠️ Username dan email wajib diisi.'; err.style.display='flex'; return; }
+    if (p.length < 8) { err.textContent='⚠️ Password minimal 8 karakter.'; err.style.display='flex'; return; }
+    if (p !== p2) { err.textContent='⚠️ Konfirmasi password tidak cocok.'; err.style.display='flex'; return; }
+  }
+  if (from===2) {
+    const n = document.getElementById('reg-nama').value.trim();
+    if (!n) { err.textContent='⚠️ Nama lengkap wajib diisi.'; err.style.display='flex'; return; }
+  }
+  goStep(from+1);
+}
+
+function prevStep(from) { goStep(from-1); }
+
+function goStep(to) {
+  currentStep = to;
+  document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-'+to).classList.add('active');
+  [1,2,3].forEach(i => {
+    const s = document.getElementById('s'+i);
+    s.classList.remove('active','done');
+    if (i < to) s.classList.add('done');
+    else if (i === to) s.classList.add('active');
+    if (i < 3) document.getElementById('sl'+i).classList.toggle('done', i < to);
+  });
+}
+
+function submitReg() {
+  const agree = document.getElementById('reg-agree').checked;
+  const err = document.getElementById('err-3');
+  if (!agree) { err.textContent='⚠️ Harap setujui syarat & ketentuan terlebih dahulu.'; err.style.display='flex'; return; }
+  err.style.display='none';
+  document.getElementById('reg-form-wrap').style.display='none';
+  document.getElementById('success-screen').classList.add('show');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriCare — Testimoni</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{background:var(--text);min-height:100vh;}
+.bg{position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 10% 40%,#484a2a,transparent 60%);pointer-events:none;}
+.dots{position:fixed;inset:0;background-image:radial-gradient(circle,rgba(204, 213, 168, 0.1) 1px,transparent 1px);background-size:36px 36px;pointer-events:none;}
+.topbar{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid rgba(255,255,255,.08);}
+.logo{font-family:'Fraunces',serif;font-size:22px;color:white;font-weight:700;}
+.logo span{color:var(--mint);}
+.hero{position:relative;z-index:10;text-align:center;padding:48px 20px 32px;}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(28px,5vw,48px);color:white;font-weight:700;margin-bottom:10px;}
+.hero h1 em{font-style:italic;color:var(--mint);}
+.hero p{font-size:14px;color:rgba(255,255,255,.45);}
+.content{position:relative;z-index:10;max-width:960px;margin:0 auto;padding:0 20px 60px;}
+.stats-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px;}
+.stat-box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:20px;text-align:center;}
+.stat-box-val{font-family:'Fraunces',serif;font-size:32px;font-weight:700;color:var(--mint);margin-bottom:4px;}
+.stat-box-label{font-size:12px;color:rgba(255,255,255,.45);}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:32px;}
+.testi-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:24px;transition:all .2s;}
+.testi-card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px);}
+.testi-stars{color:#F5C842;font-size:14px;margin-bottom:12px;}
+.testi-text{font-size:13px;color:rgba(255,255,255,.7);line-height:1.7;margin-bottom:16px;font-style:italic;}
+.testi-user{display:flex;align-items:center;gap:10px;}
+.testi-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:16px;color:white;flex-shrink:0;}
+.testi-name{font-size:13px;font-weight:600;color:white;}
+.testi-role{font-size:11px;color:rgba(255,255,255,.4);}
+.add-testi{background:rgba(213, 209, 168, 0.08);border:1.5px dashed rgba(206, 213, 168, 0.3);border-radius:var(--radius);padding:28px;margin-top:8px;}
+.add-testi-title{font-family:'Fraunces',serif;font-size:20px;color:white;margin-bottom:6px;}
+.add-testi-sub{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px;}
+.dark-input{width:100%;padding:12px 15px;border:1.5px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);font-size:14px;font-family:'DM Sans',sans-serif;color:white;background:rgba(255,255,255,.08);outline:none;transition:border-color .2s;margin-bottom:12px;}
+.dark-input:focus{border-color:var(--mint);}
+.dark-textarea{width:100%;padding:12px 15px;border:1.5px solid rgba(255,255,255,.15);border-radius:var(--radius-sm);font-size:14px;font-family:'DM Sans',sans-serif;color:white;background:rgba(255,255,255,.08);outline:none;min-height:90px;resize:vertical;margin-bottom:12px;}
+.star-rating{display:flex;gap:6px;margin-bottom:16px;}
+.star{font-size:24px;cursor:pointer;opacity:.3;transition:opacity .2s;}
+.star.on{opacity:1;}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="dots"></div>
+
+<div class="topbar">
+  <div class="logo">Nutri<span>Care</span></div>
+  <div style="display:flex;gap:10px">
+    <a href="../index.html" class="btn btn-sm btn-outline" style="color:white;border-color:rgba(255,255,255,.3)">Masuk</a>
+    <a href="../registrasi.html" class="btn btn-sm btn-primary">Daftar</a>
+  </div>
+</div>
+
+<div class="hero">
+  <h1>Apa Kata <em>Pengguna</em> Kami?</h1>
+  <p>Ribuan pasien dan ahli gizi telah merasakan manfaat NutriCare</p>
+</div>
+
+<div class="content">
+  <!-- STATISTIK -->
+  <div class="stats-wrap">
+    <div class="stat-box"><div class="stat-box-val">1,240+</div><div class="stat-box-label">Pasien Terdaftar</div></div>
+    <div class="stat-box"><div class="stat-box-val">186</div><div class="stat-box-label">Ahli Gizi Aktif</div></div>
+    <div class="stat-box"><div class="stat-box-val">4.8⭐</div><div class="stat-box-label">Rating Rata-rata</div></div>
+    <div class="stat-box"><div class="stat-box-val">92%</div><div class="stat-box-label">Puas dengan Layanan</div></div>
+  </div>
+
+  <!-- TESTIMONI -->
+  <div class="testi-grid" id="testi-list">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Aplikasi ini sangat membantu saya memantau diet ginjal kronik saya. Fitur chat dengan ahli gizi membuat saya tidak perlu bolak-balik ke RS hanya untuk pertanyaan kecil."</div>
+      <div class="testi-user"><div class="testi-avatar" style="background:#4A7C59">B</div><div><div class="testi-name">Budi Santoso</div><div class="testi-role">Pasien · Ginjal Kronik</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Sebagai ahli gizi, NutriCare menghemat waktu saya sangat banyak. Kalkulasi kebutuhan gizi otomatis dan laporan monitoring pasien sangat lengkap dan akurat."</div>
+      <div class="testi-user"><div class="testi-avatar" style="background:#E8A838">S</div><div><div class="testi-name">Ns. Sari Rahayu, S.Gz</div><div class="testi-role">Ahli Gizi · RSUP Jakarta</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <div class="testi-text">"Saya hipertensi dan sering bingung soal makanan. Sejak pakai NutriCare, saya jadi lebih paham mana yang boleh dan tidak boleh. Tekanan darah saya sudah lebih stabil."</div>
+      <div class="testi-user"><div class="testi-avatar" style="background:#4A90C4">S</div><div><div class="testi-name">Siti Aminah</div><div class="testi-role">Pasien · Hipertensi</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Fitur rujukan pasien sangat membantu koordinasi antar fasilitas. Saya bisa transfer pasien ke puskesmas dengan lengkap tanpa repot kirim berkas fisik."</div>
+      <div class="testi-user"><div class="testi-avatar" style="background:#6B9E7A">A</div><div><div class="testi-name">Ns. Anita Susanti, S.Gz</div><div class="testi-role">Ahli Gizi · Puskesmas</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Asam urat saya sudah lama kambuh-kambuhan. Setelah dapat panduan diet dari ahli gizi di NutriCare, kadar asam urat saya turun dari 9.2 menjadi 6.8 dalam 2 bulan!"</div>
+      <div class="testi-user"><div class="testi-avatar" style="background:#E07060">R</div><div><div class="testi-name">Rudi Haryono</div><div class="testi-role">Pasien · Asam Urat</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★☆</div>
+      <div class="testi-text">"Dashboard monitoring sangat informatif. Saya bisa pantau semua pasien sekaligus, lihat siapa yang perlu perhatian lebih, dan langsung berikan catatan dari mana saja."</div>
+      <div class="testi-user"><div class="testi-avatar" style="background:#9B7EC8">D</div><div><div class="testi-name">Dr. Dini Pratiwi, M.Gz</div><div class="testi-role">Ahli Gizi · Klinik Mandiri</div></div></div>
+    </div>
+  </div>
+
+  <!-- FORM TAMBAH TESTIMONI -->
+  <div class="add-testi">
+    <div class="add-testi-title">✍️ Bagikan Pengalaman Anda</div>
+    <div class="add-testi-sub">Cerita Anda bisa menginspirasi pengguna lain!</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <input class="dark-input" id="t-nama" placeholder="Nama Anda">
+      <input class="dark-input" id="t-peran" placeholder="Peran (Pasien / Ahli Gizi)">
+    </div>
+    <textarea class="dark-textarea" id="t-pesan" placeholder="Ceritakan pengalaman Anda menggunakan NutriCare…"></textarea>
+    <div style="margin-bottom:14px">
+      <div style="font-size:12px;color:rgba(255,255,255,.45);margin-bottom:8px">Rating</div>
+      <div class="star-rating" id="stars">
+        <span class="star" onclick="setStar(1)">★</span>
+        <span class="star" onclick="setStar(2)">★</span>
+        <span class="star" onclick="setStar(3)">★</span>
+        <span class="star" onclick="setStar(4)">★</span>
+        <span class="star" onclick="setStar(5)">★</span>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="kirimTesti()">Kirim Testimoni →</button>
+  </div>
+
+  <div style="text-align:center;margin-top:40px">
+    <p style="color:rgba(255,255,255,.35);font-size:13px;margin-bottom:14px">Bergabunglah dengan ribuan pengguna NutriCare</p>
+    <a href="../registrasi.html" class="btn btn-primary">Daftar Sekarang — Gratis →</a>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="../js/main.js"></script>
+<script>
+let rating = 0;
+function setStar(n) {
+  rating = n;
+  document.querySelectorAll('.star').forEach((s,i) => s.classList.toggle('on', i<n));
+}
+
+function kirimTesti() {
+  const nama = document.getElementById('t-nama').value.trim();
+  const peran = document.getElementById('t-peran').value.trim();
+  const pesan = document.getElementById('t-pesan').value.trim();
+  if (!nama || !pesan || !rating) {
+    showToast('⚠️ Lengkapi nama, pesan, dan rating terlebih dahulu');
+    return;
+  }
+  const stars = '★'.repeat(rating) + '☆'.repeat(5-rating);
+  const colors = ['#4A7C59','#E8A838','#4A90C4','#E07060','#6B9E7A','#9B7EC8'];
+  const warna = colors[Math.floor(Math.random()*colors.length)];
+  const card = document.createElement('div');
+  card.className = 'testi-card';
+  card.style.animation = 'fadeUp .4s ease';
+  card.innerHTML = `
+    <div class="testi-stars">${stars}</div>
+    <div class="testi-text">"${pesan}"</div>
+    <div class="testi-user">
+      <div class="testi-avatar" style="background:${warna}">${nama[0].toUpperCase()}</div>
+      <div><div class="testi-name">${nama}</div><div class="testi-role">${peran||'Pengguna NutriCare'}</div></div>
+    </div>`;
+  document.getElementById('testi-list').prepend(card);
+  document.getElementById('t-nama').value='';
+  document.getElementById('t-peran').value='';
+  document.getElementById('t-pesan').value='';
+  rating=0;
+  document.querySelectorAll('.star').forEach(s=>s.classList.remove('on'));
+  showToast('🎉 Testimoni berhasil ditambahkan!');
+}
+</script>
+<script>
+function toggleSidebar(){
+  const sb = document.querySelector(".sidebar");
+  const ov = document.getElementById("sidebarOverlay");
+  sb.classList.toggle("mobile-open");
+  ov.classList.toggle("open");
+}
+// Close sidebar when a nav link is tapped on mobile
+document.querySelectorAll(".sidebar .nav-item, .sidebar .logout-btn").forEach(function(el){
+  el.addEventListener("click", function(){
+    if(window.innerWidth <= 900){
+      document.querySelector(".sidebar").classList.remove("mobile-open");
+      document.getElementById("sidebarOverlay").classList.remove("open");
+    }
+  });
+});
+</script>
+</body>
+</html>
